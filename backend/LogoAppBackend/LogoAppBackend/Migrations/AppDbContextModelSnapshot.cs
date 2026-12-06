@@ -288,7 +288,7 @@ namespace LogoAppBackend.Migrations
 
                     NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<long>("Id"));
 
-                    b.Property<long>("DisorderId")
+                    b.Property<long>("AuthorId")
                         .HasColumnType("bigint");
 
                     b.Property<DateTime?>("EndTime")
@@ -305,13 +305,9 @@ namespace LogoAppBackend.Migrations
                     b.Property<DateTime>("StartTime")
                         .HasColumnType("timestamp with time zone");
 
-                    b.Property<long>("TherapyStageId")
-                        .HasColumnType("bigint");
-
-                    b.Property<long>("TherapyTaskId")
-                        .HasColumnType("bigint");
-
                     b.HasKey("Id");
+
+                    b.HasIndex("AuthorId");
 
                     b.HasIndex("PatientId");
 
@@ -606,11 +602,19 @@ namespace LogoAppBackend.Migrations
 
             modelBuilder.Entity("LogoAppBackend.Entities.TherapyPlan", b =>
                 {
+                    b.HasOne("LogoAppBackend.Entities.SpeechTherapist", "Author")
+                        .WithMany("AuthoredPlans")
+                        .HasForeignKey("AuthorId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
                     b.HasOne("LogoAppBackend.Entities.Patient", "Patient")
                         .WithMany("TherapyPlans")
                         .HasForeignKey("PatientId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
+
+                    b.Navigation("Author");
 
                     b.Navigation("Patient");
                 });
@@ -689,6 +693,8 @@ namespace LogoAppBackend.Migrations
 
             modelBuilder.Entity("LogoAppBackend.Entities.SpeechTherapist", b =>
                 {
+                    b.Navigation("AuthoredPlans");
+
                     b.Navigation("Credentials");
 
                     b.Navigation("Patients");

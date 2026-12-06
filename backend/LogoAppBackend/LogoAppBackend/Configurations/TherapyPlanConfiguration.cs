@@ -19,6 +19,10 @@ public class TherapyPlanConfiguration : IEntityTypeConfiguration<TherapyPlan> {
         builder.HasMany(therapyPlan => therapyPlan.Disorders)
             .WithMany(disorder => disorder.TherapyPlans)
             .UsingEntity(join => join.ToTable("DisorderTherapyPlan"));
+        builder.HasOne(plan => plan.Author)
+            .WithMany(therapist => therapist.AuthoredPlans)
+            .HasForeignKey(plan => plan.AuthorId)
+            .OnDelete(DeleteBehavior.Restrict);
     }
 
 }

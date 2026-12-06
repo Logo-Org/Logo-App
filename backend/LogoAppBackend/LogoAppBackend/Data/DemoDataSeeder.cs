@@ -21,7 +21,7 @@ public class DemoDataSeeder(AppDbContext database) {
 
         List<TherapyStage> therapyStages = CreateTherapyStages();
         List<Patient> patients = CreatePatients(admins, speechTherapists);
-        List<TherapyPlan> therapyPlans = CreateTherapyPlans(therapyStages, disorders, patients);
+        List<TherapyPlan> therapyPlans = CreateTherapyPlans(therapyStages, disorders, patients, speechTherapists);
 
         List<TherapyTask> tasks = CreateTherapyTasks(exercises, therapyPlans);
         List<Session> sessions = CreateSessions(tasks);
@@ -253,14 +253,16 @@ public class DemoDataSeeder(AppDbContext database) {
     private static List<TherapyPlan> CreateTherapyPlans(
         List<TherapyStage> therapyStages,
         List<Disorder> disorders,
-        List<Patient> patients) {
+        List<Patient> patients,
+        List<SpeechTherapist> speechTherapists) {
         return [
             new TherapyPlan {
                 GoalDescription = "Wywołanie i utrwalenie głoski [r] w mowie spontanicznej.",
                 StartTime = new DateTime(2026, 10, 1, 0, 0, 0, DateTimeKind.Utc),
                 TherapyStages = [therapyStages[0], therapyStages[1]],
                 Disorders = [disorders[0]],
-                Patient = patients[0]
+                Patient = patients[0],
+                Author = speechTherapists[0]
             },
             new TherapyPlan {
                 GoalDescription = "Wzmocnienie napięcia mięśni warg i poprawa artykulacji głosek wargowych.",
@@ -268,7 +270,8 @@ public class DemoDataSeeder(AppDbContext database) {
                 EndTime = new DateTime(2027, 3, 31, 0, 0, 0, DateTimeKind.Utc),
                 TherapyStages = [therapyStages[2], therapyStages[3]],
                 Disorders = [disorders[1]],
-                Patient = patients[1]
+                Patient = patients[1],
+                Author = speechTherapists[0]
             }
         ];
     }
