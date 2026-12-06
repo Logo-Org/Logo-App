@@ -1,7 +1,8 @@
 using LogoAppBackend.Entities;
+using LogoAppBackend.Enums;
 
 using Task = System.Threading.Tasks.Task;
-using TaskStatus = LogoAppBackend.Entities.TaskStatus;
+using TaskStatus = LogoAppBackend.Enums.TaskStatus;
 
 namespace LogoAppBackend.Data;
 

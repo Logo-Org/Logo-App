@@ -1,4 +1,4 @@
-namespace LogoAppBackend.Entities;
+namespace LogoAppBackend.Enums;
 
 public enum DocumentStatus {
 

@@ -1,3 +1,5 @@
+using LogoAppBackend.Enums;
+
 namespace LogoAppBackend.Entities;
 
 public abstract class User : Person {

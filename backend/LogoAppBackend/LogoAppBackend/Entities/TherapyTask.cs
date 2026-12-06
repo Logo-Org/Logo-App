@@ -1,3 +1,5 @@
+using TaskStatus = LogoAppBackend.Enums.TaskStatus;
+
 namespace LogoAppBackend.Entities;
 
 public class TherapyTask {
