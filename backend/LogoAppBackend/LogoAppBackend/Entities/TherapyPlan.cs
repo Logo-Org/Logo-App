@@ -10,7 +10,6 @@ public class TherapyPlan {
     public required Patient Patient { get; set; }
     public ICollection<TherapyTask> TherapyTasks { get; set; } = [];
     public ICollection<Disorder> Disorders { get; set; } = [];
-    public ICollection<TherapyStage> TherapyStages { get; set; } = [];
     public long AuthorId { get; set; }
     public required SpeechTherapist Author { get; set; }
 }

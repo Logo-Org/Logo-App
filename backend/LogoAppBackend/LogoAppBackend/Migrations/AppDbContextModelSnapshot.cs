@@ -314,39 +314,6 @@ namespace LogoAppBackend.Migrations
                     b.ToTable("TherapyPlan");
                 });
 
-            modelBuilder.Entity("LogoAppBackend.Entities.TherapyStage", b =>
-                {
-                    b.Property<long>("Id")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("bigint");
-
-                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<long>("Id"));
-
-                    b.Property<string>("Description")
-                        .HasMaxLength(500)
-                        .HasColumnType("character varying(500)");
-
-                    b.Property<DateTime?>("EndTime")
-                        .HasColumnType("timestamp with time zone");
-
-                    b.Property<DateTime>("StartTime")
-                        .HasColumnType("timestamp with time zone");
-
-                    b.Property<long>("TherapyPlanId")
-                        .HasColumnType("bigint");
-
-                    b.Property<string>("TherapyStageStatus")
-                        .IsRequired()
-                        .HasMaxLength(50)
-                        .HasColumnType("character varying(50)");
-
-                    b.HasKey("Id");
-
-                    b.HasIndex("TherapyPlanId");
-
-                    b.ToTable("TherapyStage");
-                });
-
             modelBuilder.Entity("LogoAppBackend.Entities.TherapyTask", b =>
                 {
                     b.Property<long>("Id")
@@ -619,17 +586,6 @@ namespace LogoAppBackend.Migrations
                     b.Navigation("Patient");
                 });
 
-            modelBuilder.Entity("LogoAppBackend.Entities.TherapyStage", b =>
-                {
-                    b.HasOne("LogoAppBackend.Entities.TherapyPlan", "TherapyPlan")
-                        .WithMany("TherapyStages")
-                        .HasForeignKey("TherapyPlanId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
-
-                    b.Navigation("TherapyPlan");
-                });
-
             modelBuilder.Entity("LogoAppBackend.Entities.TherapyTask", b =>
                 {
                     b.HasOne("LogoAppBackend.Entities.Exercise", "Exercise")
@@ -671,8 +627,6 @@ namespace LogoAppBackend.Migrations
 
             modelBuilder.Entity("LogoAppBackend.Entities.TherapyPlan", b =>
                 {
-                    b.Navigation("TherapyStages");
-
                     b.Navigation("TherapyTasks");
                 });
 

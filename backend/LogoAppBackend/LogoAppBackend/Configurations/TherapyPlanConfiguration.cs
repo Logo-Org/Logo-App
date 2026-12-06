@@ -13,9 +13,6 @@ public class TherapyPlanConfiguration : IEntityTypeConfiguration<TherapyPlan> {
         builder.HasMany(therapyPlan => therapyPlan.TherapyTasks)
             .WithOne(therapyTask => therapyTask.TherapyPlan)
             .OnDelete(DeleteBehavior.Cascade);
-        builder.HasMany(therapyPlan => therapyPlan.TherapyStages)
-            .WithOne(therapyStage => therapyStage.TherapyPlan)
-            .OnDelete(DeleteBehavior.Cascade);
         builder.HasMany(therapyPlan => therapyPlan.Disorders)
             .WithMany(disorder => disorder.TherapyPlans)
             .UsingEntity(join => join.ToTable("DisorderTherapyPlan"));
