@@ -3,6 +3,7 @@ namespace LogoAppBackend.Entities;
 public class Exercise {
 
     public long Id { get; set; }
+    public string Title { get; set; } = string.Empty;
     public byte[]? VideoRecordingInstruction { get; set; }
     public TimeSpan Duration { get; set; }
     public List<string>? StepByStepInstruction { get; set; }
