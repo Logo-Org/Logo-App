@@ -114,6 +114,7 @@ public class DemoDataSeeder(AppDbContext database) {
         List<Admin> admins) {
         return [
             new Exercise {
+                Title = "Szybkie d-d-d przy wałku dziąsłowym",
                 VideoRecordingInstruction = "\0\0\0\u0018ftypmp42"u8.ToArray(),
                 Duration = TimeSpan.FromMinutes(2),
                 Tags = [bodyParts[0], speechSounds[0]],
@@ -124,7 +125,17 @@ public class DemoDataSeeder(AppDbContext database) {
                 ],
                 Admin = admins[0]
             },
-            new Exercise { Duration = TimeSpan.FromSeconds(45), Admin = admins[0] }
+            new Exercise {
+                Title = "Cmokanie i rozciąganie warg",
+                Duration = TimeSpan.FromSeconds(45),
+                Tags = [bodyParts[1]],
+                StepByStepInstruction = [
+                    "Złóż usta w dzióbek i cmoknij głośno",
+                    "Rozciągnij wargi w szerokim uśmiechu",
+                    "Powtarzaj na zmianę przez 45 sekund"
+                ],
+                Admin = admins[0]
+            }
         ];
     }
 
@@ -190,6 +201,7 @@ public class DemoDataSeeder(AppDbContext database) {
             },
             new Credential {
                 DocumentStatus = DocumentStatus.Rejected,
+                RejectMessage = "Invalid document format",
                 DocumentType = DocumentType.Specialization,
                 Document = "%PDF-1.4"u8.ToArray(),
                 SpeechTherapist = speechTherapists[1]

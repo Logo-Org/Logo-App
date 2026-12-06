@@ -24,7 +24,7 @@ namespace LogoAppBackend.Migrations
                     LastName = table.Column<string>(type: "character varying(100)", maxLength: 100, nullable: false),
                     DateOfBirth = table.Column<DateTime>(type: "timestamp with time zone", nullable: false),
                     Discriminator = table.Column<string>(type: "character varying(21)", maxLength: 21, nullable: false),
-                    Contact_Email = table.Column<string>(type: "character varying(255)", maxLength: 255, nullable: false),
+                    Contact_Email = table.Column<string>(type: "character varying(254)", maxLength: 254, nullable: false),
                     Contact_PhoneNumber = table.Column<string>(type: "character varying(20)", maxLength: 20, nullable: false),
                     Photo = table.Column<byte[]>(type: "bytea", nullable: true),
                     AccountStatus = table.Column<string>(type: "character varying(50)", maxLength: 50, nullable: true),
@@ -32,10 +32,11 @@ namespace LogoAppBackend.Migrations
                     SpeechTherapistId = table.Column<long>(type: "bigint", nullable: true),
                     Description = table.Column<string>(type: "character varying(100)", maxLength: 100, nullable: true),
                     Links = table.Column<List<string>>(type: "text[]", nullable: true),
-                    Address_City = table.Column<string>(type: "text", nullable: true),
-                    Address_Country = table.Column<string>(type: "text", nullable: true),
-                    Address_Street = table.Column<string>(type: "text", nullable: true),
-                    Address_ZipCode = table.Column<string>(type: "text", nullable: true)
+                    PatientId = table.Column<long>(type: "bigint", nullable: true),
+                    Address_City = table.Column<string>(type: "character varying(50)", maxLength: 50, nullable: true),
+                    Address_Country = table.Column<string>(type: "character varying(30)", maxLength: 30, nullable: true),
+                    Address_Street = table.Column<string>(type: "character varying(100)", maxLength: 100, nullable: true),
+                    Address_ZipCode = table.Column<string>(type: "character varying(10)", maxLength: 10, nullable: true)
                 },
                 constraints: table =>
                 {
@@ -44,7 +45,8 @@ namespace LogoAppBackend.Migrations
                         name: "FK_Person_Person_SpeechTherapistId",
                         column: x => x.SpeechTherapistId,
                         principalTable: "Person",
-                        principalColumn: "Id");
+                        principalColumn: "Id",
+                        onDelete: ReferentialAction.SetNull);
                 });
 
             migrationBuilder.CreateTable(
@@ -65,36 +67,15 @@ namespace LogoAppBackend.Migrations
                 });
 
             migrationBuilder.CreateTable(
-                name: "AdminUser",
-                columns: table => new
-                {
-                    AdminsId = table.Column<long>(type: "bigint", nullable: false),
-                    UsersId = table.Column<long>(type: "bigint", nullable: false)
-                },
-                constraints: table =>
-                {
-                    table.PrimaryKey("PK_AdminUser", x => new { x.AdminsId, x.UsersId });
-                    table.ForeignKey(
-                        name: "FK_AdminUser_Person_AdminsId",
-                        column: x => x.AdminsId,
-                        principalTable: "Person",
-                        principalColumn: "Id",
-                        onDelete: ReferentialAction.Cascade);
-                    table.ForeignKey(
-                        name: "FK_AdminUser_Person_UsersId",
-                        column: x => x.UsersId,
-                        principalTable: "Person",
-                        principalColumn: "Id",
-                        onDelete: ReferentialAction.Cascade);
-                });
-
-            migrationBuilder.CreateTable(
                 name: "Credential",
                 columns: table => new
                 {
                     Id = table.Column<long>(type: "bigint", nullable: false)
                         .Annotation("Npgsql:ValueGenerationStrategy", NpgsqlValueGenerationStrategy.IdentityByDefaultColumn),
+                    RejectMessage = table.Column<string>(type: "character varying(1000)", maxLength: 1000, nullable: true),
+                    LicenseNumber = table.Column<string>(type: "character varying(100)", maxLength: 100, nullable: false),
                     DocumentStatus = table.Column<string>(type: "character varying(50)", maxLength: 50, nullable: false),
+                    DocumentType = table.Column<string>(type: "character varying(50)", maxLength: 50, nullable: false),
                     Document = table.Column<byte[]>(type: "bytea", nullable: false),
                     SpeechTherapistId = table.Column<long>(type: "bigint", nullable: false)
                 },
@@ -115,10 +96,12 @@ namespace LogoAppBackend.Migrations
                 {
                     Id = table.Column<long>(type: "bigint", nullable: false)
                         .Annotation("Npgsql:ValueGenerationStrategy", NpgsqlValueGenerationStrategy.IdentityByDefaultColumn),
+                    Title = table.Column<string>(type: "character varying(100)", maxLength: 100, nullable: false),
                     VideoRecordingInstruction = table.Column<byte[]>(type: "bytea", nullable: true),
                     Duration = table.Column<TimeSpan>(type: "interval", nullable: false),
                     StepByStepInstruction = table.Column<List<string>>(type: "text[]", nullable: true),
-                    AdminId = table.Column<long>(type: "bigint", nullable: false)
+                    AdminId = table.Column<long>(type: "bigint", nullable: false),
+                    TherapyTaskId = table.Column<long>(type: "bigint", nullable: false)
                 },
                 constraints: table =>
                 {
@@ -128,7 +111,7 @@ namespace LogoAppBackend.Migrations
                         column: x => x.AdminId,
                         principalTable: "Person",
                         principalColumn: "Id",
-                        onDelete: ReferentialAction.Cascade);
+                        onDelete: ReferentialAction.SetNull);
                 });
 
             migrationBuilder.CreateTable(
@@ -137,10 +120,13 @@ namespace LogoAppBackend.Migrations
                 {
                     Id = table.Column<long>(type: "bigint", nullable: false)
                         .Annotation("Npgsql:ValueGenerationStrategy", NpgsqlValueGenerationStrategy.IdentityByDefaultColumn),
-                    GoalDescription = table.Column<string>(type: "text", nullable: false),
+                    GoalDescription = table.Column<string>(type: "character varying(500)", maxLength: 500, nullable: false),
                     StartTime = table.Column<DateTime>(type: "timestamp with time zone", nullable: false),
                     EndTime = table.Column<DateTime>(type: "timestamp with time zone", nullable: true),
-                    PatientId = table.Column<long>(type: "bigint", nullable: false)
+                    PatientId = table.Column<long>(type: "bigint", nullable: false),
+                    TherapyTaskId = table.Column<long>(type: "bigint", nullable: false),
+                    DisorderId = table.Column<long>(type: "bigint", nullable: false),
+                    TherapyStageId = table.Column<long>(type: "bigint", nullable: false)
                 },
                 constraints: table =>
                 {
@@ -148,6 +134,30 @@ namespace LogoAppBackend.Migrations
                     table.ForeignKey(
                         name: "FK_TherapyPlan_Person_PatientId",
                         column: x => x.PatientId,
+                        principalTable: "Person",
+                        principalColumn: "Id",
+                        onDelete: ReferentialAction.Cascade);
+                });
+
+            migrationBuilder.CreateTable(
+                name: "UserAdmin",
+                columns: table => new
+                {
+                    AdminsId = table.Column<long>(type: "bigint", nullable: false),
+                    UsersId = table.Column<long>(type: "bigint", nullable: false)
+                },
+                constraints: table =>
+                {
+                    table.PrimaryKey("PK_UserAdmin", x => new { x.AdminsId, x.UsersId });
+                    table.ForeignKey(
+                        name: "FK_UserAdmin_Person_AdminsId",
+                        column: x => x.AdminsId,
+                        principalTable: "Person",
+                        principalColumn: "Id",
+                        onDelete: ReferentialAction.Cascade);
+                    table.ForeignKey(
+                        name: "FK_UserAdmin_Person_UsersId",
+                        column: x => x.UsersId,
                         principalTable: "Person",
                         principalColumn: "Id",
                         onDelete: ReferentialAction.Cascade);
@@ -202,7 +212,30 @@ namespace LogoAppBackend.Migrations
                 });
 
             migrationBuilder.CreateTable(
-                name: "Task",
+                name: "TherapyStage",
+                columns: table => new
+                {
+                    Id = table.Column<long>(type: "bigint", nullable: false)
+                        .Annotation("Npgsql:ValueGenerationStrategy", NpgsqlValueGenerationStrategy.IdentityByDefaultColumn),
+                    StartTime = table.Column<DateTime>(type: "timestamp with time zone", nullable: false),
+                    EndTime = table.Column<DateTime>(type: "timestamp with time zone", nullable: true),
+                    Description = table.Column<string>(type: "character varying(500)", maxLength: 500, nullable: true),
+                    TherapyStageStatus = table.Column<string>(type: "character varying(50)", maxLength: 50, nullable: false),
+                    TherapyPlanId = table.Column<long>(type: "bigint", nullable: false)
+                },
+                constraints: table =>
+                {
+                    table.PrimaryKey("PK_TherapyStage", x => x.Id);
+                    table.ForeignKey(
+                        name: "FK_TherapyStage_TherapyPlan_TherapyPlanId",
+                        column: x => x.TherapyPlanId,
+                        principalTable: "TherapyPlan",
+                        principalColumn: "Id",
+                        onDelete: ReferentialAction.Cascade);
+                });
+
+            migrationBuilder.CreateTable(
+                name: "TherapyTasks",
                 columns: table => new
                 {
                     Id = table.Column<long>(type: "bigint", nullable: false)
@@ -215,45 +248,24 @@ namespace LogoAppBackend.Migrations
                     PeriodEndTime = table.Column<DateTime>(type: "timestamp with time zone", nullable: false),
                     MaxSessionsPerPeriod = table.Column<int>(type: "integer", nullable: false),
                     TherapyPlanId = table.Column<long>(type: "bigint", nullable: false),
-                    ExerciseId = table.Column<long>(type: "bigint", nullable: false)
+                    ExerciseId = table.Column<long>(type: "bigint", nullable: false),
+                    SessionId = table.Column<long>(type: "bigint", nullable: false)
                 },
                 constraints: table =>
                 {
-                    table.PrimaryKey("PK_Task", x => x.Id);
+                    table.PrimaryKey("PK_TherapyTasks", x => x.Id);
                     table.ForeignKey(
-                        name: "FK_Task_Exercise_ExerciseId",
+                        name: "FK_TherapyTasks_Exercise_ExerciseId",
                         column: x => x.ExerciseId,
                         principalTable: "Exercise",
                         principalColumn: "Id",
-                        onDelete: ReferentialAction.Cascade);
+                        onDelete: ReferentialAction.Restrict);
                     table.ForeignKey(
-                        name: "FK_Task_TherapyPlan_TherapyPlanId",
+                        name: "FK_TherapyTasks_TherapyPlan_TherapyPlanId",
                         column: x => x.TherapyPlanId,
                         principalTable: "TherapyPlan",
                         principalColumn: "Id",
                         onDelete: ReferentialAction.Cascade);
-                });
-
-            migrationBuilder.CreateTable(
-                name: "TherapyStage",
-                columns: table => new
-                {
-                    Id = table.Column<long>(type: "bigint", nullable: false)
-                        .Annotation("Npgsql:ValueGenerationStrategy", NpgsqlValueGenerationStrategy.IdentityByDefaultColumn),
-                    StartTime = table.Column<DateTime>(type: "timestamp with time zone", nullable: false),
-                    EndTime = table.Column<DateTime>(type: "timestamp with time zone", nullable: true),
-                    Description = table.Column<string>(type: "text", nullable: false),
-                    TherapyStageStatus = table.Column<string>(type: "character varying(50)", maxLength: 50, nullable: false),
-                    TherapyPlanId = table.Column<long>(type: "bigint", nullable: true)
-                },
-                constraints: table =>
-                {
-                    table.PrimaryKey("PK_TherapyStage", x => x.Id);
-                    table.ForeignKey(
-                        name: "FK_TherapyStage_TherapyPlan_TherapyPlanId",
-                        column: x => x.TherapyPlanId,
-                        principalTable: "TherapyPlan",
-                        principalColumn: "Id");
                 });
 
             migrationBuilder.CreateTable(
@@ -269,9 +281,9 @@ namespace LogoAppBackend.Migrations
                 {
                     table.PrimaryKey("PK_Session", x => x.Id);
                     table.ForeignKey(
-                        name: "FK_Session_Task_TherapyTaskId",
+                        name: "FK_Session_TherapyTasks_TherapyTaskId",
                         column: x => x.TherapyTaskId,
-                        principalTable: "Task",
+                        principalTable: "TherapyTasks",
                         principalColumn: "Id",
                         onDelete: ReferentialAction.Cascade);
                 });
@@ -283,11 +295,11 @@ namespace LogoAppBackend.Migrations
                     Id = table.Column<long>(type: "bigint", nullable: false)
                         .Annotation("Npgsql:ValueGenerationStrategy", NpgsqlValueGenerationStrategy.IdentityByDefaultColumn),
                     IssueType = table.Column<string>(type: "character varying(50)", maxLength: 50, nullable: false),
-                    Description = table.Column<string>(type: "text", nullable: false),
+                    Description = table.Column<string>(type: "character varying(500)", maxLength: 500, nullable: false),
                     VideoRecording = table.Column<byte[]>(type: "bytea", nullable: true),
                     AudioRecording = table.Column<byte[]>(type: "bytea", nullable: true),
                     IssueStatus = table.Column<string>(type: "character varying(50)", maxLength: 50, nullable: false),
-                    Response = table.Column<string>(type: "text", nullable: true),
+                    Response = table.Column<string>(type: "character varying(500)", maxLength: 500, nullable: true),
                     SessionId = table.Column<long>(type: "bigint", nullable: false)
                 },
                 constraints: table =>
@@ -300,11 +312,6 @@ namespace LogoAppBackend.Migrations
                         principalColumn: "Id",
                         onDelete: ReferentialAction.Cascade);
                 });
-
-            migrationBuilder.CreateIndex(
-                name: "IX_AdminUser_UsersId",
-                table: "AdminUser",
-                column: "UsersId");
 
             migrationBuilder.CreateIndex(
                 name: "IX_Credential_SpeechTherapistId",
@@ -343,16 +350,6 @@ namespace LogoAppBackend.Migrations
                 column: "TherapyTaskId");
 
             migrationBuilder.CreateIndex(
-                name: "IX_Task_ExerciseId",
-                table: "Task",
-                column: "ExerciseId");
-
-            migrationBuilder.CreateIndex(
-                name: "IX_Task_TherapyPlanId",
-                table: "Task",
-                column: "TherapyPlanId");
-
-            migrationBuilder.CreateIndex(
                 name: "IX_TherapyPlan_PatientId",
                 table: "TherapyPlan",
                 column: "PatientId");
@@ -361,14 +358,26 @@ namespace LogoAppBackend.Migrations
                 name: "IX_TherapyStage_TherapyPlanId",
                 table: "TherapyStage",
                 column: "TherapyPlanId");
+
+            migrationBuilder.CreateIndex(
+                name: "IX_TherapyTasks_ExerciseId",
+                table: "TherapyTasks",
+                column: "ExerciseId");
+
+            migrationBuilder.CreateIndex(
+                name: "IX_TherapyTasks_TherapyPlanId",
+                table: "TherapyTasks",
+                column: "TherapyPlanId");
+
+            migrationBuilder.CreateIndex(
+                name: "IX_UserAdmin_UsersId",
+                table: "UserAdmin",
+                column: "UsersId");
         }
 
         /// <inheritdoc />
         protected override void Down(MigrationBuilder migrationBuilder)
         {
-            migrationBuilder.DropTable(
-                name: "AdminUser");
-
             migrationBuilder.DropTable(
                 name: "Credential");
 
@@ -385,13 +394,16 @@ namespace LogoAppBackend.Migrations
                 name: "TherapyStage");
 
             migrationBuilder.DropTable(
+                name: "UserAdmin");
+
+            migrationBuilder.DropTable(
                 name: "Tag");
 
             migrationBuilder.DropTable(
                 name: "Session");
 
             migrationBuilder.DropTable(
-                name: "Task");
+                name: "TherapyTasks");
 
             migrationBuilder.DropTable(
                 name: "Exercise");

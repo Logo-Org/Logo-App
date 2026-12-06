@@ -95,6 +95,10 @@ namespace LogoAppBackend.Migrations
                         .HasMaxLength(100)
                         .HasColumnType("character varying(100)");
 
+                    b.Property<string>("RejectMessage")
+                        .HasMaxLength(1000)
+                        .HasColumnType("character varying(1000)");
+
                     b.Property<long>("SpeechTherapistId")
                         .HasColumnType("bigint");
 
@@ -124,6 +128,11 @@ namespace LogoAppBackend.Migrations
 
                     b.Property<long>("TherapyTaskId")
                         .HasColumnType("bigint");
+
+                    b.Property<string>("Title")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("character varying(100)");
 
                     b.Property<byte[]>("VideoRecordingInstruction")
                         .HasColumnType("bytea");
