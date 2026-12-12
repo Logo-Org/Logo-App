@@ -1,5 +1,5 @@
 using LogoAppBackend.Data;
-using LogoAppBackend.Services;
+using LogoAppBackend.Services.Admin;
 
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Infrastructure;
@@ -11,7 +11,10 @@ builder.Services.AddControllers();
 builder.Services.AddOpenApi();
 builder.Services.AddDbContext<AppDbContext>(options =>
     options.UseNpgsql(builder.Configuration.GetConnectionString("Default")));
-builder.Services.AddScoped<IAdminService, AdminService>();
+builder.Services.AddScoped<IAdminPatientService, AdminPatientService>();
+builder.Services.AddScoped<IAdminSpeechTherapistService, AdminSpeechTherapistService>();
+builder.Services.AddScoped<IAdminExerciseService, AdminExerciseService>();
+builder.Services.AddScoped<IAdminTagService, AdminTagService>();
 
 WebApplication app = builder.Build();
 

@@ -26,7 +26,6 @@
 
   <ItemGroup>
     <Folder Include="Controllers\"/>
-    <Folder Include="DTOs\Admin\"/>
     <Folder Include="Exceptions\"/>
     <Folder Include="Migrations\"/>
   </ItemGroup>
