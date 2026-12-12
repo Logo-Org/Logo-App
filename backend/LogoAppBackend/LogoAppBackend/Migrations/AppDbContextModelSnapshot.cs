@@ -297,7 +297,7 @@ namespace LogoAppBackend.Migrations
 
                     NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<long>("Id"));
 
-                    b.Property<long>("DisorderId")
+                    b.Property<long>("AuthorId")
                         .HasColumnType("bigint");
 
                     b.Property<DateTime?>("EndTime")
@@ -314,50 +314,13 @@ namespace LogoAppBackend.Migrations
                     b.Property<DateTime>("StartTime")
                         .HasColumnType("timestamp with time zone");
 
-                    b.Property<long>("TherapyStageId")
-                        .HasColumnType("bigint");
-
-                    b.Property<long>("TherapyTaskId")
-                        .HasColumnType("bigint");
-
                     b.HasKey("Id");
+
+                    b.HasIndex("AuthorId");
 
                     b.HasIndex("PatientId");
 
                     b.ToTable("TherapyPlan");
-                });
-
-            modelBuilder.Entity("LogoAppBackend.Entities.TherapyStage", b =>
-                {
-                    b.Property<long>("Id")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("bigint");
-
-                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<long>("Id"));
-
-                    b.Property<string>("Description")
-                        .HasMaxLength(500)
-                        .HasColumnType("character varying(500)");
-
-                    b.Property<DateTime?>("EndTime")
-                        .HasColumnType("timestamp with time zone");
-
-                    b.Property<DateTime>("StartTime")
-                        .HasColumnType("timestamp with time zone");
-
-                    b.Property<long>("TherapyPlanId")
-                        .HasColumnType("bigint");
-
-                    b.Property<string>("TherapyStageStatus")
-                        .IsRequired()
-                        .HasMaxLength(50)
-                        .HasColumnType("character varying(50)");
-
-                    b.HasKey("Id");
-
-                    b.HasIndex("TherapyPlanId");
-
-                    b.ToTable("TherapyStage");
                 });
 
             modelBuilder.Entity("LogoAppBackend.Entities.TherapyTask", b =>
@@ -615,24 +578,21 @@ namespace LogoAppBackend.Migrations
 
             modelBuilder.Entity("LogoAppBackend.Entities.TherapyPlan", b =>
                 {
+                    b.HasOne("LogoAppBackend.Entities.SpeechTherapist", "Author")
+                        .WithMany("AuthoredPlans")
+                        .HasForeignKey("AuthorId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
                     b.HasOne("LogoAppBackend.Entities.Patient", "Patient")
                         .WithMany("TherapyPlans")
                         .HasForeignKey("PatientId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
+                    b.Navigation("Author");
+
                     b.Navigation("Patient");
-                });
-
-            modelBuilder.Entity("LogoAppBackend.Entities.TherapyStage", b =>
-                {
-                    b.HasOne("LogoAppBackend.Entities.TherapyPlan", "TherapyPlan")
-                        .WithMany("TherapyStages")
-                        .HasForeignKey("TherapyPlanId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
-
-                    b.Navigation("TherapyPlan");
                 });
 
             modelBuilder.Entity("LogoAppBackend.Entities.TherapyTask", b =>
@@ -676,8 +636,6 @@ namespace LogoAppBackend.Migrations
 
             modelBuilder.Entity("LogoAppBackend.Entities.TherapyPlan", b =>
                 {
-                    b.Navigation("TherapyStages");
-
                     b.Navigation("TherapyTasks");
                 });
 
@@ -698,6 +656,8 @@ namespace LogoAppBackend.Migrations
 
             modelBuilder.Entity("LogoAppBackend.Entities.SpeechTherapist", b =>
                 {
+                    b.Navigation("AuthoredPlans");
+
                     b.Navigation("Credentials");
 
                     b.Navigation("Patients");

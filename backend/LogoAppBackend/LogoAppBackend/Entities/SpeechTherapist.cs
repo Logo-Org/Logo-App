@@ -9,5 +9,6 @@ public class SpeechTherapist : User {
     public long PatientId { get; set; }
     public ICollection<Patient>? Patients { get; set; } = [];
     public ICollection<Credential> Credentials { get; set; } = [];
+    public ICollection<TherapyPlan> AuthoredPlans { get; set; } = [];
 
 }

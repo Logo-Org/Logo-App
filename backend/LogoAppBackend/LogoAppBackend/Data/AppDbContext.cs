@@ -17,7 +17,6 @@ public class AppDbContext : DbContext {
     public DbSet<Patient> Patient { get; set; }
     public DbSet<Credential> Credential { get; set; }
     public DbSet<TherapyPlan> TherapyPlan { get; set; }
-    public DbSet<TherapyStage> TherapyStage { get; set; }
     public DbSet<TherapyTask> TherapyTasks { get; set; }
     public DbSet<Exercise> Exercise { get; set; }
     public DbSet<Session> Session { get; set; }

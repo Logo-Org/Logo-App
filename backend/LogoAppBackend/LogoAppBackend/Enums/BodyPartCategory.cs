@@ -1,6 +1,6 @@
 using System.ComponentModel;
 
-namespace LogoAppBackend.Entities;
+namespace LogoAppBackend.Enums;
 
 public enum BodyPartCategory {
 
