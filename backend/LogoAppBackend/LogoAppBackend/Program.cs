@@ -2,6 +2,8 @@ using LogoAppBackend.Data;
 using LogoAppBackend.Services;
 
 using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore.Infrastructure;
+using Microsoft.EntityFrameworkCore.Migrations;
 
 WebApplicationBuilder builder = WebApplication.CreateBuilder(args);
 
@@ -16,7 +18,7 @@ WebApplication app = builder.Build();
 if (app.Environment.IsDevelopment()) {
     using IServiceScope scope = app.Services.CreateScope();
     AppDbContext database = scope.ServiceProvider.GetRequiredService<AppDbContext>();
-    await database.Database.ExecuteSqlRawAsync("DROP SCHEMA IF EXISTS public CASCADE; CREATE SCHEMA public;");
+    await database.GetService<IMigrator>().MigrateAsync("0");
     await database.Database.MigrateAsync();
     await new DemoDataSeeder(database).SeedAsync();
 
