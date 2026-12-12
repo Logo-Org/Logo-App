@@ -1,7 +1,8 @@
 using LogoAppBackend.Entities;
+using LogoAppBackend.Enums;
 
 using Task = System.Threading.Tasks.Task;
-using TaskStatus = LogoAppBackend.Entities.TaskStatus;
+using TaskStatus = LogoAppBackend.Enums.TaskStatus;
 
 namespace LogoAppBackend.Data;
 
@@ -19,9 +20,8 @@ public class DemoDataSeeder(AppDbContext database) {
         List<SpeechTherapist> speechTherapists = CreateSpeechTherapists(admins, addresses);
         List<Credential> credentials = CreateCredentials(speechTherapists);
 
-        List<TherapyStage> therapyStages = CreateTherapyStages();
         List<Patient> patients = CreatePatients(admins, speechTherapists);
-        List<TherapyPlan> therapyPlans = CreateTherapyPlans(therapyStages, disorders, patients);
+        List<TherapyPlan> therapyPlans = CreateTherapyPlans(disorders, patients, speechTherapists);
 
         List<TherapyTask> tasks = CreateTherapyTasks(exercises, therapyPlans);
         List<Session> sessions = CreateSessions(tasks);
@@ -225,50 +225,25 @@ public class DemoDataSeeder(AppDbContext database) {
         ];
     }
 
-    private static List<TherapyStage> CreateTherapyStages() {
-        return [
-            new TherapyStage {
-                StartTime = new DateTime(2026, 10, 1, 0, 0, 0, DateTimeKind.Utc),
-                EndTime = new DateTime(2026, 10, 31, 0, 0, 0, DateTimeKind.Utc),
-                Description = "Ćwiczenia przygotowujące aparat artykulacyjny.",
-                TherapyStageStatus = TherapyStageStatus.Preparation
-            },
-            new TherapyStage {
-                StartTime = new DateTime(2026, 11, 1, 0, 0, 0, DateTimeKind.Utc),
-                TherapyStageStatus = TherapyStageStatus.SoundElicitation
-            },
-            new TherapyStage {
-                StartTime = new DateTime(2026, 9, 1, 0, 0, 0, DateTimeKind.Utc),
-                EndTime = new DateTime(2026, 12, 31, 0, 0, 0, DateTimeKind.Utc),
-                Description = "Utrwalanie głoski w wyrazach i zdaniach.",
-                TherapyStageStatus = TherapyStageStatus.Practice
-            },
-            new TherapyStage {
-                StartTime = new DateTime(2027, 1, 1, 0, 0, 0, DateTimeKind.Utc),
-                TherapyStageStatus = TherapyStageStatus.Automation
-            }
-        ];
-    }
-
     private static List<TherapyPlan> CreateTherapyPlans(
-        List<TherapyStage> therapyStages,
         List<Disorder> disorders,
-        List<Patient> patients) {
+        List<Patient> patients,
+        List<SpeechTherapist> speechTherapists) {
         return [
             new TherapyPlan {
                 GoalDescription = "Wywołanie i utrwalenie głoski [r] w mowie spontanicznej.",
                 StartTime = new DateTime(2026, 10, 1, 0, 0, 0, DateTimeKind.Utc),
-                TherapyStages = [therapyStages[0], therapyStages[1]],
                 Disorders = [disorders[0]],
-                Patient = patients[0]
+                Patient = patients[0],
+                Author = speechTherapists[0]
             },
             new TherapyPlan {
                 GoalDescription = "Wzmocnienie napięcia mięśni warg i poprawa artykulacji głosek wargowych.",
                 StartTime = new DateTime(2026, 9, 1, 0, 0, 0, DateTimeKind.Utc),
                 EndTime = new DateTime(2027, 3, 31, 0, 0, 0, DateTimeKind.Utc),
-                TherapyStages = [therapyStages[2], therapyStages[3]],
                 Disorders = [disorders[1]],
-                Patient = patients[1]
+                Patient = patients[1],
+                Author = speechTherapists[0]
             }
         ];
     }
