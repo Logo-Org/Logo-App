@@ -85,19 +85,22 @@ public class DemoDataSeeder(AppDbContext database) {
     private static List<Disorder> CreateDisorders() {
         return [
             new Disorder {
-                Description = "Seplenienie międzyzębowe – język wsuwa się między zęby przy głoskach syczących",
+                Name = "Seplenienie międzyzębowe",
+                Description = "Język wsuwa się między zęby przy głoskach syczących",
                 DisorderCategory = DisorderCategory.Kappacism
             },
             new Disorder {
-                Description = "Osłabione napięcie mięśni warg.", DisorderCategory = DisorderCategory.Rhotacism
+                Name = "Reranie",
+                Description = "Nieprawidłowa realizacja głoski [r], np. gardłowa lub zastępowana przez [l].",
+                DisorderCategory = DisorderCategory.Rhotacism
             }
         ];
     }
 
     private static List<BodyPart> CreateBodyParts() {
         return [
-            new BodyPart { Description = "Język", BodyPartCategory = BodyPartCategory.Tongue },
-            new BodyPart { Description = "Wargi", BodyPartCategory = BodyPartCategory.Lips }
+            new BodyPart { Name = "Język", BodyPartCategory = BodyPartCategory.Tongue },
+            new BodyPart { Name = "Wargi", BodyPartCategory = BodyPartCategory.Lips }
         ];
     }
 
