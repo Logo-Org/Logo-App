@@ -1,7 +1,7 @@
 using System.ComponentModel.DataAnnotations;
 
 using LogoAppBackend.DTOs.Common;
-using LogoAppBackend.Entities;
+using LogoAppBackend.Enums;
 
 namespace LogoAppBackend.DTOs.Patient;
 
