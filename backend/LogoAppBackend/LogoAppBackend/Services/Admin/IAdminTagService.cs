@@ -5,7 +5,7 @@ namespace LogoAppBackend.Services.Admin;
 
 public interface IAdminTagService {
 
-    Task AddTag(TagRequestDto tagRequestDto);
+    Task CreateTag(TagRequestDto tagRequestDto);
     Task UpdateTag(long tagId, TagRequestDto tagRequestDto);
     Task<PagedResult<TagResponseDto>> GetTags(TagQueryDto tagsQueryDto);
     Task<TagResponseDto> GetTag(long tagId);

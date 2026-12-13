@@ -126,9 +126,6 @@ namespace LogoAppBackend.Migrations
                     b.PrimitiveCollection<List<string>>("StepByStepInstruction")
                         .HasColumnType("text[]");
 
-                    b.Property<long>("TherapyTaskId")
-                        .HasColumnType("bigint");
-
                     b.Property<string>("Title")
                         .IsRequired()
                         .HasMaxLength(100)

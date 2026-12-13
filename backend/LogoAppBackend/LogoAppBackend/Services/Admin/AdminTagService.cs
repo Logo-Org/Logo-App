@@ -5,7 +5,7 @@ namespace LogoAppBackend.Services.Admin;
 
 public class AdminTagService : IAdminTagService {
 
-    public Task AddTag(TagRequestDto tagRequestDto) {
+    public Task CreateTag(TagRequestDto tagRequestDto) {
         throw new NotImplementedException();
     }
 

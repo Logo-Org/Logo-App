@@ -6,7 +6,7 @@ namespace LogoAppBackend.Services.Admin;
 
 public interface IAdminPatientService {
 
-    Task ChangePatientAccountStatus(long patientId, AccountStatus accountStatus);
+    Task UpdatePatientAccountStatus(long patientId, AccountStatus accountStatus);
     Task<PagedResult<PatientBaseInfoResponseDto>> GetPatients(PatientsBaseInfoQueryDto patientsBaseInfoQueryDto);
     Task<PatientExtendedInfoResponseDto> GetPatient(long patientId);
 

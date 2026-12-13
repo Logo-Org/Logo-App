@@ -6,9 +6,9 @@ namespace LogoAppBackend.Services.Admin;
 
 public interface IAdminSpeechTherapistService {
 
-    Task ApproveSpeechTherapistDocument(long speechTherapistId);
-    Task RejectSpeechTherapistDocument(long speechTherapistId, string message);
-    Task ChangeSpeechTherapistAccountStatus(long speechTherapistId, AccountStatus accountStatus);
+    Task ApproveSpeechTherapistCredential(long credentialId);
+    Task RejectSpeechTherapistCredential(long credentialId, string message);
+    Task UpdateSpeechTherapistAccountStatus(long speechTherapistId, AccountStatus accountStatus);
 
     Task<PagedResult<SpeechTherapistBaseInfoResponseDto>> GetSpeechTherapists(
         SpeechTherapistsBaseInfoQueryDto speechTherapistsBaseInfoQueryDto

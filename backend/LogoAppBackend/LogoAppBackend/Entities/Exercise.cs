@@ -10,7 +10,6 @@ public class Exercise {
     public HashSet<Tag> Tags { get; set; } = [];
     public long AdminId { get; set; }
     public Admin Admin { get; set; }
-    public long TherapyTaskId { get; set; }
     public ICollection<TherapyTask> TherapyTasks { get; set; } = [];
 
 }

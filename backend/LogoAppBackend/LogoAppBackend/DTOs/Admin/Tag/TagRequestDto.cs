@@ -3,7 +3,8 @@ using System.ComponentModel.DataAnnotations;
 namespace LogoAppBackend.DTOs.Admin.Tag;
 
 public abstract class TagRequestDto {
-
+    
+    [Required(ErrorMessage = "Tag name is required")]
     [MaxLength(50, ErrorMessage = "Tag name is max 50 characters")]
     public string Name { get; set; } = string.Empty;
 

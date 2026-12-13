@@ -6,7 +6,7 @@ namespace LogoAppBackend.Services.Admin;
 
 public class AdminPatientService : IAdminPatientService {
 
-    public Task ChangePatientAccountStatus(long patientId, AccountStatus accountStatus) {
+    public Task UpdatePatientAccountStatus(long patientId, AccountStatus accountStatus) {
         throw new NotImplementedException();
     }
 

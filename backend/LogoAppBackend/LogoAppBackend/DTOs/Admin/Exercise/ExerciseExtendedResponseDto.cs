@@ -6,6 +6,6 @@ public record ExerciseExtendedResponseDto(
     TimeSpan Duration,
     List<string> StepByStepInstruction,
     bool HasVideoInstruction,
-    List<TagResponseDto> Tags,
+    List<ExerciseTagResponseDto> Tags,
     long? AdminId
 );

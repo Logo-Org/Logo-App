@@ -6,15 +6,15 @@ namespace LogoAppBackend.Services.Admin;
 
 public class AdminSpeechTherapistService : IAdminSpeechTherapistService {
 
-    public Task ApproveSpeechTherapistDocument(long speechTherapistId) {
+    public Task ApproveSpeechTherapistCredential(long speechTherapistId) {
         throw new NotImplementedException();
     }
 
-    public Task RejectSpeechTherapistDocument(long speechTherapistId, string message) {
+    public Task RejectSpeechTherapistCredential(long speechTherapistId, string message) {
         throw new NotImplementedException();
     }
 
-    public Task ChangeSpeechTherapistAccountStatus(long speechTherapistId, AccountStatus accountStatus) {
+    public Task UpdateSpeechTherapistAccountStatus(long speechTherapistId, AccountStatus accountStatus) {
         throw new NotImplementedException();
     }
 
