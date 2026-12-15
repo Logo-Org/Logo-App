@@ -1,6 +1,6 @@
 namespace LogoAppBackend.Entities;
 
-public class SpeechTherapist : User {
+public class SpeechTherapist : AppUser {
 
     public string Description { get; set; } = string.Empty;
 

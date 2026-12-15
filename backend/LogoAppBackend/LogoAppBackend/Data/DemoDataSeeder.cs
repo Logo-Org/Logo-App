@@ -14,13 +14,13 @@ public class DemoDataSeeder(AppDbContext database) {
         List<SpeechSound> speechSounds = CreateSpeechSounds();
 
         List<Admin> admins = CreateAdmins();
-        List<Exercise> exercises = CreateExercises(bodyParts, speechSounds, admins);
+        List<Exercise> exercises = CreateExercises(bodyParts, speechSounds);
 
         List<Address> addresses = CreateAddresses();
-        List<SpeechTherapist> speechTherapists = CreateSpeechTherapists(admins, addresses);
+        List<SpeechTherapist> speechTherapists = CreateSpeechTherapists(addresses);
         List<Credential> credentials = CreateCredentials(speechTherapists);
 
-        List<Patient> patients = CreatePatients(admins, speechTherapists);
+        List<Patient> patients = CreatePatients(speechTherapists);
         List<TherapyPlan> therapyPlans = CreateTherapyPlans(disorders, patients, speechTherapists);
 
         List<TherapyTask> tasks = CreateTherapyTasks(exercises, therapyPlans);
@@ -113,8 +113,7 @@ public class DemoDataSeeder(AppDbContext database) {
         ];
     }
 
-    private static List<Exercise> CreateExercises(List<BodyPart> bodyParts, List<SpeechSound> speechSounds,
-        List<Admin> admins) {
+    private static List<Exercise> CreateExercises(List<BodyPart> bodyParts, List<SpeechSound> speechSounds) {
         return [
             new Exercise {
                 Title = "Szybkie d-d-d przy wałku dziąsłowym",
@@ -126,7 +125,6 @@ public class DemoDataSeeder(AppDbContext database) {
                     "Unieś czubek języka do wałka dziąsłowego",
                     "Wypowiadaj krótko „d-d-d” przez 30 sekund"
                 ],
-                Admin = admins[0]
             },
             new Exercise {
                 Title = "Cmokanie i rozciąganie warg",
@@ -136,8 +134,7 @@ public class DemoDataSeeder(AppDbContext database) {
                     "Złóż usta w dzióbek i cmoknij głośno",
                     "Rozciągnij wargi w szerokim uśmiechu",
                     "Powtarzaj na zmianę przez 45 sekund"
-                ],
-                Admin = admins[0]
+                ]
             }
         ];
     }
@@ -148,14 +145,14 @@ public class DemoDataSeeder(AppDbContext database) {
                 FirstName = "Kamil",
                 LastName = "Kowalski",
                 DateOfBirth = new DateTime(1987, 1, 22, 0, 0, 0, DateTimeKind.Utc),
-                Contact = new Contact { PhoneNumber = "534102110", Email = "kamil.kowalski@logoapp.test" }
+                Email = "kamil.kowalski@logoapp.test", PhoneNumber = "534102110"
             },
             new Admin {
                 FirstName = "Ewa",
                 MiddleName = "Maria",
                 LastName = "Nowak",
                 DateOfBirth = new DateTime(1992, 3, 8, 0, 0, 0, DateTimeKind.Utc),
-                Contact = new Contact { PhoneNumber = "533241229", Email = "ewa.nowak@logoapp.test" }
+                Email = "ewa.nowak@logoapp.test", PhoneNumber = "533241229"
             }
         ];
     }
@@ -166,30 +163,28 @@ public class DemoDataSeeder(AppDbContext database) {
         ];
     }
 
-    private static List<SpeechTherapist> CreateSpeechTherapists(List<Admin> admins, List<Address> addresses) {
+    private static List<SpeechTherapist> CreateSpeechTherapists(List<Address> addresses) {
         return [
             new SpeechTherapist {
                 FirstName = "Anna",
                 LastName = "Wiśniewska",
                 DateOfBirth = new DateTime(1996, 1, 14, 0, 0, 0, DateTimeKind.Utc),
-                Contact = new Contact { PhoneNumber = "723341321", Email = "anna.wisniewska@logoapp.test" },
+                Email = "anna.wisniewska@logoapp.test", PhoneNumber = "723341321",
                 Address = addresses[0],
                 AccountStatus = AccountStatus.Active,
                 JoinDate = new DateTime(2026, 11, 3, 14, 21, 4, DateTimeKind.Utc),
                 Description = "Logopeda dziecięcy.",
                 Links = ["https://example.com/anna-wisniewska", "https://example.com/anna-wisniewska/blog"],
-                Admins = [admins[0]]
             },
             new SpeechTherapist {
                 FirstName = "Piotr",
                 MiddleName = "Jan",
                 LastName = "Zieliński",
                 DateOfBirth = new DateTime(1982, 9, 14, 0, 0, 0, DateTimeKind.Utc),
-                Contact = new Contact { PhoneNumber = "721554210", Email = "piotr.zielinski@logoapp.test" },
+                Email = "piotr.zielinski@logoapp.test", PhoneNumber = "721554210",
                 AccountStatus = AccountStatus.Pending,
                 JoinDate = new DateTime(2026, 11, 9, 9, 5, 0, DateTimeKind.Utc),
                 Description = "Logopeda dorosłych.",
-                Admins = [admins[0], admins[1]]
             }
         ];
     }
@@ -263,39 +258,34 @@ public class DemoDataSeeder(AppDbContext database) {
         ];
     }
 
-    private static List<Patient> CreatePatients(
-        List<Admin> admins,
-        List<SpeechTherapist> speechTherapists) {
+    private static List<Patient> CreatePatients(List<SpeechTherapist> speechTherapists) {
         return [
             new Patient {
                 FirstName = "Jan",
                 LastName = "Kowalczyk",
                 DateOfBirth = new DateTime(2016, 3, 12, 0, 0, 0, DateTimeKind.Utc),
-                Contact = new Contact { PhoneNumber = "601234567", Email = "jan.kowalczyk@logoapp.test" },
+                Email = "jan.kowalczyk@logoapp.test", PhoneNumber = "601234567",
                 AccountStatus = AccountStatus.Active,
                 JoinDate = new DateTime(2026, 11, 4, 10, 15, 0, DateTimeKind.Utc),
                 SpeechTherapist = speechTherapists[0],
-                Admins = [admins[0]]
             },
             new Patient {
                 FirstName = "Zofia",
                 MiddleName = "Anna",
                 LastName = "Lewandowska",
                 DateOfBirth = new DateTime(2018, 7, 3, 0, 0, 0, DateTimeKind.Utc),
-                Contact = new Contact { PhoneNumber = "602345678", Email = "zofia.lewandowska@logoapp.test" },
+                Email = "zofia.lewandowska@logoapp.test", PhoneNumber = "602345678",
                 AccountStatus = AccountStatus.Active,
                 JoinDate = new DateTime(2026, 11, 5, 16, 40, 0, DateTimeKind.Utc),
                 SpeechTherapist = speechTherapists[0],
-                Admins = [admins[1]]
             },
             new Patient {
                 FirstName = "Marek",
                 LastName = "Wójcik",
                 DateOfBirth = new DateTime(1961, 11, 25, 0, 0, 0, DateTimeKind.Utc),
-                Contact = new Contact { PhoneNumber = "603456789", Email = "marek.wojcik@logoapp.test" },
+                Email = "marek.wojcik@logoapp.test", PhoneNumber = "603456789",
                 AccountStatus = AccountStatus.Inactive,
                 JoinDate = new DateTime(2026, 11, 9, 8, 30, 0, DateTimeKind.Utc),
-                Admins = [admins[0]]
             }
         ];
     }

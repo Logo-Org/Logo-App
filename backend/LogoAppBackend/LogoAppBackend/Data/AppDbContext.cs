@@ -1,17 +1,17 @@
 using LogoAppBackend.Entities;
 
+using Microsoft.AspNetCore.Identity;
+using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore;
 
 namespace LogoAppBackend.Data;
 
-public class AppDbContext : DbContext {
+public class AppDbContext : IdentityDbContext<AppUser, IdentityRole<long>, long> {
 
     protected AppDbContext() { }
 
     public AppDbContext(DbContextOptions options) : base(options) { }
 
-    public DbSet<Person> Person { get; set; }
-    public DbSet<User> User { get; set; }
     public DbSet<Admin> Admin { get; set; }
     public DbSet<SpeechTherapist> SpeechTherapist { get; set; }
     public DbSet<Patient> Patient { get; set; }
@@ -31,7 +31,10 @@ public class AppDbContext : DbContext {
     }
 
     protected override void OnModelCreating(ModelBuilder modelBuilder) {
+        base.OnModelCreating(modelBuilder);
+
         modelBuilder.ApplyConfigurationsFromAssembly(typeof(AppDbContext).Assembly);
+      
     }
 
 }

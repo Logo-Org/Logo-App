@@ -1,6 +1,8 @@
 using LogoAppBackend.Data;
+using LogoAppBackend.Entities;
 using LogoAppBackend.Services.Admin;
 
+using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Infrastructure;
 using Microsoft.EntityFrameworkCore.Migrations;
@@ -15,6 +17,10 @@ builder.Services.AddScoped<IAdminPatientService, AdminPatientService>();
 builder.Services.AddScoped<IAdminSpeechTherapistService, AdminSpeechTherapistService>();
 builder.Services.AddScoped<IAdminExerciseService, AdminExerciseService>();
 builder.Services.AddScoped<IAdminTagService, AdminTagService>();
+builder.Services
+    .AddIdentityCore<AppUser>()
+    .AddRoles<IdentityRole<long>>()
+    .AddEntityFrameworkStores<AppDbContext>();
 
 WebApplication app = builder.Build();
 
