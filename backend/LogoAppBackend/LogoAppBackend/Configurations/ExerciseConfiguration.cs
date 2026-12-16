@@ -8,6 +8,7 @@ namespace LogoAppBackend.Configurations;
 public class ExerciseConfiguration : IEntityTypeConfiguration<Exercise> {
 
     public void Configure(EntityTypeBuilder<Exercise> builder) {
+        builder.Property(exercise => exercise.Title).HasMaxLength(100);
         builder.Property(exercise => exercise.VideoRecordingInstruction).IsRequired(false);
         builder.Property(exercise => exercise.StepByStepInstruction).IsRequired(false);
         builder.HasMany(exercise => exercise.TherapyTasks)

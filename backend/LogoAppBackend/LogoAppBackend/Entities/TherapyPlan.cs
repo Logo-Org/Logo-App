@@ -12,4 +12,5 @@ public class TherapyPlan {
     public ICollection<Disorder> Disorders { get; set; } = [];
     public long AuthorId { get; set; }
     public required SpeechTherapist Author { get; set; }
+
 }

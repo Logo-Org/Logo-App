@@ -13,8 +13,8 @@ using Npgsql.EntityFrameworkCore.PostgreSQL.Metadata;
 namespace LogoAppBackend.Migrations
 {
     [DbContext(typeof(AppDbContext))]
-    [Migration("20261206124515_AddTherapyPlanAuthor")]
-    partial class AddTherapyPlanAuthor
+    [Migration("20261212205931_Merged")]
+    partial class Merged
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
@@ -98,6 +98,10 @@ namespace LogoAppBackend.Migrations
                         .HasMaxLength(100)
                         .HasColumnType("character varying(100)");
 
+                    b.Property<string>("RejectMessage")
+                        .HasMaxLength(1000)
+                        .HasColumnType("character varying(1000)");
+
                     b.Property<long>("SpeechTherapistId")
                         .HasColumnType("bigint");
 
@@ -127,6 +131,11 @@ namespace LogoAppBackend.Migrations
 
                     b.Property<long>("TherapyTaskId")
                         .HasColumnType("bigint");
+
+                    b.Property<string>("Title")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("character varying(100)");
 
                     b.Property<byte[]>("VideoRecordingInstruction")
                         .HasColumnType("bytea");
@@ -267,12 +276,18 @@ namespace LogoAppBackend.Migrations
 
                     b.Property<string>("Description")
                         .IsRequired()
-                        .HasColumnType("text");
+                        .HasMaxLength(500)
+                        .HasColumnType("character varying(500)");
 
                     b.Property<string>("Discriminator")
                         .IsRequired()
                         .HasMaxLength(13)
                         .HasColumnType("character varying(13)");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("character varying(50)");
 
                     b.HasKey("Id");
 
@@ -315,39 +330,6 @@ namespace LogoAppBackend.Migrations
                     b.HasIndex("PatientId");
 
                     b.ToTable("TherapyPlan");
-                });
-
-            modelBuilder.Entity("LogoAppBackend.Entities.TherapyStage", b =>
-                {
-                    b.Property<long>("Id")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("bigint");
-
-                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<long>("Id"));
-
-                    b.Property<string>("Description")
-                        .HasMaxLength(500)
-                        .HasColumnType("character varying(500)");
-
-                    b.Property<DateTime?>("EndTime")
-                        .HasColumnType("timestamp with time zone");
-
-                    b.Property<DateTime>("StartTime")
-                        .HasColumnType("timestamp with time zone");
-
-                    b.Property<long>("TherapyPlanId")
-                        .HasColumnType("bigint");
-
-                    b.Property<string>("TherapyStageStatus")
-                        .IsRequired()
-                        .HasMaxLength(50)
-                        .HasColumnType("character varying(50)");
-
-                    b.HasKey("Id");
-
-                    b.HasIndex("TherapyPlanId");
-
-                    b.ToTable("TherapyStage");
                 });
 
             modelBuilder.Entity("LogoAppBackend.Entities.TherapyTask", b =>
@@ -622,17 +604,6 @@ namespace LogoAppBackend.Migrations
                     b.Navigation("Patient");
                 });
 
-            modelBuilder.Entity("LogoAppBackend.Entities.TherapyStage", b =>
-                {
-                    b.HasOne("LogoAppBackend.Entities.TherapyPlan", "TherapyPlan")
-                        .WithMany("TherapyStages")
-                        .HasForeignKey("TherapyPlanId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
-
-                    b.Navigation("TherapyPlan");
-                });
-
             modelBuilder.Entity("LogoAppBackend.Entities.TherapyTask", b =>
                 {
                     b.HasOne("LogoAppBackend.Entities.Exercise", "Exercise")
@@ -674,8 +645,6 @@ namespace LogoAppBackend.Migrations
 
             modelBuilder.Entity("LogoAppBackend.Entities.TherapyPlan", b =>
                 {
-                    b.Navigation("TherapyStages");
-
                     b.Navigation("TherapyTasks");
                 });
 
