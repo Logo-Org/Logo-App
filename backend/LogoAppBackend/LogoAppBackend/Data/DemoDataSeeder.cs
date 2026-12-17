@@ -145,14 +145,14 @@ public class DemoDataSeeder(AppDbContext database) {
             new Admin {
                 FirstName = "Kamil",
                 LastName = "Kowalski",
-                DateOfBirth = new DateTime(1987, 1, 22, 0, 0, 0, DateTimeKind.Utc),
+                DateOfBirth = new DateOnly(1987, 1, 22),
                 Email = "kamil.kowalski@logoapp.test", PhoneNumber = "534102110"
             },
             new Admin {
                 FirstName = "Ewa",
                 MiddleName = "Maria",
                 LastName = "Nowak",
-                DateOfBirth = new DateTime(1992, 3, 8, 0, 0, 0, DateTimeKind.Utc),
+                DateOfBirth = new DateOnly(1992, 3, 8),
                 Email = "ewa.nowak@logoapp.test", PhoneNumber = "533241229"
             }
         ];
@@ -169,7 +169,7 @@ public class DemoDataSeeder(AppDbContext database) {
             new SpeechTherapist {
                 FirstName = "Anna",
                 LastName = "Wiśniewska",
-                DateOfBirth = new DateTime(1996, 1, 14, 0, 0, 0, DateTimeKind.Utc),
+                DateOfBirth = new DateOnly(1996, 1, 14),
                 Email = "anna.wisniewska@logoapp.test", PhoneNumber = "723341321",
                 Address = addresses[0],
                 AccountStatus = AccountStatus.Active,
@@ -181,7 +181,7 @@ public class DemoDataSeeder(AppDbContext database) {
                 FirstName = "Piotr",
                 MiddleName = "Jan",
                 LastName = "Zieliński",
-                DateOfBirth = new DateTime(1982, 9, 14, 0, 0, 0, DateTimeKind.Utc),
+                DateOfBirth = new DateOnly(1982, 9, 14),
                 Email = "piotr.zielinski@logoapp.test", PhoneNumber = "721554210",
                 AccountStatus = AccountStatus.Pending,
                 JoinDate = new DateTime(2026, 11, 9, 9, 5, 0, DateTimeKind.Utc),
@@ -264,7 +264,7 @@ public class DemoDataSeeder(AppDbContext database) {
             new Patient {
                 FirstName = "Jan",
                 LastName = "Kowalczyk",
-                DateOfBirth = new DateTime(2016, 3, 12, 0, 0, 0, DateTimeKind.Utc),
+                DateOfBirth = new DateOnly(2016, 3, 12),
                 Email = "jan.kowalczyk@logoapp.test", PhoneNumber = "601234567",
                 AccountStatus = AccountStatus.Active,
                 JoinDate = new DateTime(2026, 11, 4, 10, 15, 0, DateTimeKind.Utc),
@@ -274,7 +274,7 @@ public class DemoDataSeeder(AppDbContext database) {
                 FirstName = "Zofia",
                 MiddleName = "Anna",
                 LastName = "Lewandowska",
-                DateOfBirth = new DateTime(2018, 7, 3, 0, 0, 0, DateTimeKind.Utc),
+                DateOfBirth = new DateOnly(2018, 7, 3),
                 Email = "zofia.lewandowska@logoapp.test", PhoneNumber = "602345678",
                 AccountStatus = AccountStatus.Active,
                 JoinDate = new DateTime(2026, 11, 5, 16, 40, 0, DateTimeKind.Utc),
@@ -283,7 +283,7 @@ public class DemoDataSeeder(AppDbContext database) {
             new Patient {
                 FirstName = "Marek",
                 LastName = "Wójcik",
-                DateOfBirth = new DateTime(1961, 11, 25, 0, 0, 0, DateTimeKind.Utc),
+                DateOfBirth = new DateOnly(1961, 11, 25),
                 Email = "marek.wojcik@logoapp.test", PhoneNumber = "603456789",
                 AccountStatus = AccountStatus.Inactive,
                 JoinDate = new DateTime(2026, 11, 9, 8, 30, 0, DateTimeKind.Utc),

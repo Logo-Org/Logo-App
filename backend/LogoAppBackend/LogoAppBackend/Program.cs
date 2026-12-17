@@ -18,7 +18,7 @@ builder.Services.AddScoped<IAdminSpeechTherapistService, AdminSpeechTherapistSer
 builder.Services.AddScoped<IAdminExerciseService, AdminExerciseService>();
 builder.Services.AddScoped<IAdminTagService, AdminTagService>();
 builder.Services
-    .AddIdentityCore<AppUser>()
+    .AddIdentityCore<AppUser>(options => options.User.RequireUniqueEmail = true)
     .AddRoles<IdentityRole<long>>()
     .AddEntityFrameworkStores<AppDbContext>();
 

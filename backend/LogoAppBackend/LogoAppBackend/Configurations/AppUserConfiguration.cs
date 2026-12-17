@@ -17,6 +17,7 @@ public class AppUserConfiguration : IEntityTypeConfiguration<AppUser> {
         builder.Ignore(user => user.Age);
         builder.Property(user => user.PhoneNumber).HasMaxLength(20);
         builder.Property(user => user.Photo).IsRequired(false);
+        builder.Property(user => user.Email).IsRequired(true);
     }
 
 }

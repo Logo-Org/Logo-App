@@ -5,7 +5,7 @@ public record PatientExtendedInfoResponseDto(
     string FirstName,
     string? MiddleName,
     string LastName,
-    DateTime DateOfBirth,
+    DateOnly DateOfBirth,
     string Email,
     string PhoneNumber,
     string AccountStatus,

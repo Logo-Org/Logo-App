@@ -36,6 +36,7 @@ public class AppDbContext : IdentityDbContext<AppUser, IdentityRole<long>, long>
 
         modelBuilder.ApplyConfigurationsFromAssembly(typeof(AppDbContext).Assembly);
         
+        // The roles are defined here
         modelBuilder
             .Entity<IdentityRole<long>>()
             .HasData(

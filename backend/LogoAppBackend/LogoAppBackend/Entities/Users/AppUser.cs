@@ -12,7 +12,7 @@ public abstract class AppUser : IdentityUser<long> {
 
     public string LastName { get; set; } = string.Empty;
 
-    public DateTime DateOfBirth { get; set; }
+    public DateOnly DateOfBirth { get; set; }
 
     public int Age => DateTime.Today.Year - DateOfBirth.Year;
 
