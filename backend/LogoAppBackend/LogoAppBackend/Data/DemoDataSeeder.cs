@@ -1,4 +1,5 @@
 using LogoAppBackend.Entities;
+using LogoAppBackend.Entities.Users;
 using LogoAppBackend.Enums;
 
 using Task = System.Threading.Tasks.Task;

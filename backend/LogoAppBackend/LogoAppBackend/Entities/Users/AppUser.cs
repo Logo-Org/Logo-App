@@ -2,7 +2,7 @@ using LogoAppBackend.Enums;
 
 using Microsoft.AspNetCore.Identity;
 
-namespace LogoAppBackend.Entities;
+namespace LogoAppBackend.Entities.Users;
 
 public abstract class AppUser : IdentityUser<long> {
 

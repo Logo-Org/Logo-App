@@ -1,4 +1,4 @@
-namespace LogoAppBackend.Entities;
+namespace LogoAppBackend.Entities.Users;
 
 public class Patient : AppUser {
 

@@ -1,5 +1,5 @@
 using LogoAppBackend.Data;
-using LogoAppBackend.Entities;
+using LogoAppBackend.Entities.Users;
 using LogoAppBackend.Services.Admin;
 
 using Microsoft.AspNetCore.Identity;

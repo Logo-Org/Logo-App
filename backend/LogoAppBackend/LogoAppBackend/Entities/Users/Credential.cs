@@ -1,6 +1,6 @@
 using LogoAppBackend.Enums;
 
-namespace LogoAppBackend.Entities;
+namespace LogoAppBackend.Entities.Users;
 
 public class Credential {
 
