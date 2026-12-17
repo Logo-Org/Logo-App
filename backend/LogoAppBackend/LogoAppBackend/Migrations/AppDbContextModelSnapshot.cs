@@ -23,21 +23,6 @@ namespace LogoAppBackend.Migrations
 
             NpgsqlModelBuilderExtensions.UseIdentityByDefaultColumns(modelBuilder);
 
-            modelBuilder.Entity("AdminUser", b =>
-                {
-                    b.Property<long>("AdminsId")
-                        .HasColumnType("bigint");
-
-                    b.Property<long>("UsersId")
-                        .HasColumnType("bigint");
-
-                    b.HasKey("AdminsId", "UsersId");
-
-                    b.HasIndex("UsersId");
-
-                    b.ToTable("UserAdmin", (string)null);
-                });
-
             modelBuilder.Entity("DisorderTherapyPlan", b =>
                 {
                     b.Property<long>("DisordersId")
@@ -68,47 +53,6 @@ namespace LogoAppBackend.Migrations
                     b.ToTable("ExerciseTag", (string)null);
                 });
 
-            modelBuilder.Entity("LogoAppBackend.Entities.Credential", b =>
-                {
-                    b.Property<long>("Id")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("bigint");
-
-                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<long>("Id"));
-
-                    b.Property<byte[]>("Document")
-                        .IsRequired()
-                        .HasColumnType("bytea");
-
-                    b.Property<string>("DocumentStatus")
-                        .IsRequired()
-                        .HasMaxLength(50)
-                        .HasColumnType("character varying(50)");
-
-                    b.Property<string>("DocumentType")
-                        .IsRequired()
-                        .HasMaxLength(50)
-                        .HasColumnType("character varying(50)");
-
-                    b.Property<string>("LicenseNumber")
-                        .IsRequired()
-                        .HasMaxLength(100)
-                        .HasColumnType("character varying(100)");
-
-                    b.Property<string>("RejectMessage")
-                        .HasMaxLength(1000)
-                        .HasColumnType("character varying(1000)");
-
-                    b.Property<long>("SpeechTherapistId")
-                        .HasColumnType("bigint");
-
-                    b.HasKey("Id");
-
-                    b.HasIndex("SpeechTherapistId");
-
-                    b.ToTable("Credential");
-                });
-
             modelBuilder.Entity("LogoAppBackend.Entities.Exercise", b =>
                 {
                     b.Property<long>("Id")
@@ -116,9 +60,6 @@ namespace LogoAppBackend.Migrations
                         .HasColumnType("bigint");
 
                     NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<long>("Id"));
-
-                    b.Property<long>("AdminId")
-                        .HasColumnType("bigint");
 
                     b.Property<TimeSpan>("Duration")
                         .HasColumnType("interval");
@@ -135,8 +76,6 @@ namespace LogoAppBackend.Migrations
                         .HasColumnType("bytea");
 
                     b.HasKey("Id");
-
-                    b.HasIndex("AdminId");
 
                     b.ToTable("Exercise");
                 });
@@ -183,60 +122,6 @@ namespace LogoAppBackend.Migrations
                         .IsUnique();
 
                     b.ToTable("Issue");
-                });
-
-            modelBuilder.Entity("LogoAppBackend.Entities.Person", b =>
-                {
-                    b.Property<long>("Id")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("bigint");
-
-                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<long>("Id"));
-
-                    b.Property<DateTime>("DateOfBirth")
-                        .HasColumnType("timestamp with time zone");
-
-                    b.Property<string>("Discriminator")
-                        .IsRequired()
-                        .HasMaxLength(21)
-                        .HasColumnType("character varying(21)");
-
-                    b.Property<string>("FirstName")
-                        .IsRequired()
-                        .HasMaxLength(50)
-                        .HasColumnType("character varying(50)");
-
-                    b.Property<string>("LastName")
-                        .IsRequired()
-                        .HasMaxLength(100)
-                        .HasColumnType("character varying(100)");
-
-                    b.Property<string>("MiddleName")
-                        .HasMaxLength(50)
-                        .HasColumnType("character varying(50)");
-
-                    b.ComplexProperty(typeof(Dictionary<string, object>), "Contact", "LogoAppBackend.Entities.Person.Contact#Contact", b1 =>
-                        {
-                            b1.IsRequired();
-
-                            b1.Property<string>("Email")
-                                .IsRequired()
-                                .HasMaxLength(254)
-                                .HasColumnType("character varying(254)");
-
-                            b1.Property<string>("PhoneNumber")
-                                .IsRequired()
-                                .HasMaxLength(20)
-                                .HasColumnType("character varying(20)");
-                        });
-
-                    b.HasKey("Id");
-
-                    b.ToTable("Person");
-
-                    b.HasDiscriminator<string>("Discriminator").HasValue("Person");
-
-                    b.UseTphMappingStrategy();
                 });
 
             modelBuilder.Entity("LogoAppBackend.Entities.Session", b =>
@@ -352,9 +237,6 @@ namespace LogoAppBackend.Migrations
                     b.Property<int>("Series")
                         .HasColumnType("integer");
 
-                    b.Property<long>("SessionId")
-                        .HasColumnType("bigint");
-
                     b.Property<string>("TaskStatus")
                         .IsRequired()
                         .HasMaxLength(50)
@@ -375,18 +257,43 @@ namespace LogoAppBackend.Migrations
                     b.ToTable("TherapyTasks");
                 });
 
-            modelBuilder.Entity("LogoAppBackend.Entities.Admin", b =>
+            modelBuilder.Entity("LogoAppBackend.Entities.Users.AppUser", b =>
                 {
-                    b.HasBaseType("LogoAppBackend.Entities.Person");
+                    b.Property<long>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("bigint");
 
-                    b.HasDiscriminator().HasValue("Admin");
-                });
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<long>("Id"));
 
-            modelBuilder.Entity("LogoAppBackend.Entities.User", b =>
-                {
-                    b.HasBaseType("LogoAppBackend.Entities.Person");
+                    b.Property<int>("AccessFailedCount")
+                        .HasColumnType("integer");
 
                     b.Property<string>("AccountStatus")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("character varying(50)");
+
+                    b.Property<string>("ConcurrencyStamp")
+                        .IsConcurrencyToken()
+                        .HasColumnType("text");
+
+                    b.Property<DateOnly>("DateOfBirth")
+                        .HasColumnType("date");
+
+                    b.Property<string>("Discriminator")
+                        .IsRequired()
+                        .HasMaxLength(21)
+                        .HasColumnType("character varying(21)");
+
+                    b.Property<string>("Email")
+                        .IsRequired()
+                        .HasMaxLength(256)
+                        .HasColumnType("character varying(256)");
+
+                    b.Property<bool>("EmailConfirmed")
+                        .HasColumnType("boolean");
+
+                    b.Property<string>("FirstName")
                         .IsRequired()
                         .HasMaxLength(50)
                         .HasColumnType("character varying(50)");
@@ -394,10 +301,262 @@ namespace LogoAppBackend.Migrations
                     b.Property<DateTime>("JoinDate")
                         .HasColumnType("timestamp with time zone");
 
+                    b.Property<string>("LastName")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("character varying(100)");
+
+                    b.Property<bool>("LockoutEnabled")
+                        .HasColumnType("boolean");
+
+                    b.Property<DateTimeOffset?>("LockoutEnd")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<string>("MiddleName")
+                        .HasMaxLength(50)
+                        .HasColumnType("character varying(50)");
+
+                    b.Property<string>("NormalizedEmail")
+                        .HasMaxLength(256)
+                        .HasColumnType("character varying(256)");
+
+                    b.Property<string>("NormalizedUserName")
+                        .HasMaxLength(256)
+                        .HasColumnType("character varying(256)");
+
+                    b.Property<string>("PasswordHash")
+                        .HasColumnType("text");
+
+                    b.Property<string>("PhoneNumber")
+                        .HasMaxLength(20)
+                        .HasColumnType("character varying(20)");
+
+                    b.Property<bool>("PhoneNumberConfirmed")
+                        .HasColumnType("boolean");
+
                     b.Property<byte[]>("Photo")
                         .HasColumnType("bytea");
 
-                    b.HasDiscriminator().HasValue("User");
+                    b.Property<string>("SecurityStamp")
+                        .HasColumnType("text");
+
+                    b.Property<bool>("TwoFactorEnabled")
+                        .HasColumnType("boolean");
+
+                    b.Property<string>("UserName")
+                        .HasMaxLength(256)
+                        .HasColumnType("character varying(256)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("NormalizedEmail")
+                        .HasDatabaseName("EmailIndex");
+
+                    b.HasIndex("NormalizedUserName")
+                        .IsUnique()
+                        .HasDatabaseName("UserNameIndex");
+
+                    b.ToTable("Users", (string)null);
+
+                    b.HasDiscriminator<string>("Discriminator").HasValue("AppUser");
+
+                    b.UseTphMappingStrategy();
+                });
+
+            modelBuilder.Entity("LogoAppBackend.Entities.Users.Credential", b =>
+                {
+                    b.Property<long>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("bigint");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<long>("Id"));
+
+                    b.Property<byte[]>("Document")
+                        .IsRequired()
+                        .HasColumnType("bytea");
+
+                    b.Property<string>("DocumentStatus")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("character varying(50)");
+
+                    b.Property<string>("DocumentType")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("character varying(50)");
+
+                    b.Property<string>("LicenseNumber")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("character varying(100)");
+
+                    b.Property<string>("RejectMessage")
+                        .HasMaxLength(1000)
+                        .HasColumnType("character varying(1000)");
+
+                    b.Property<long>("SpeechTherapistId")
+                        .HasColumnType("bigint");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("SpeechTherapistId");
+
+                    b.ToTable("Credential");
+                });
+
+            modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityRole<long>", b =>
+                {
+                    b.Property<long>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("bigint");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<long>("Id"));
+
+                    b.Property<string>("ConcurrencyStamp")
+                        .IsConcurrencyToken()
+                        .HasColumnType("text");
+
+                    b.Property<string>("Name")
+                        .HasMaxLength(256)
+                        .HasColumnType("character varying(256)");
+
+                    b.Property<string>("NormalizedName")
+                        .HasMaxLength(256)
+                        .HasColumnType("character varying(256)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("NormalizedName")
+                        .IsUnique()
+                        .HasDatabaseName("RoleNameIndex");
+
+                    b.ToTable("AspNetRoles", (string)null);
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1L,
+                            ConcurrencyStamp = "79e316ca-47c8-411b-8412-13941473192b",
+                            Name = "Admin",
+                            NormalizedName = "ADMIN"
+                        },
+                        new
+                        {
+                            Id = 2L,
+                            ConcurrencyStamp = "03f593b9-9a3c-49cc-b79e-6e9869068e27",
+                            Name = "SpeechTherapist",
+                            NormalizedName = "SPEECHTHERAPIST"
+                        },
+                        new
+                        {
+                            Id = 3L,
+                            ConcurrencyStamp = "c9bec694-4e31-4779-8c21-e2670ea86da4",
+                            Name = "Patient",
+                            NormalizedName = "PATIENT"
+                        });
+                });
+
+            modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityRoleClaim<long>", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("ClaimType")
+                        .HasColumnType("text");
+
+                    b.Property<string>("ClaimValue")
+                        .HasColumnType("text");
+
+                    b.Property<long>("RoleId")
+                        .HasColumnType("bigint");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("RoleId");
+
+                    b.ToTable("AspNetRoleClaims", (string)null);
+                });
+
+            modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityUserClaim<long>", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("ClaimType")
+                        .HasColumnType("text");
+
+                    b.Property<string>("ClaimValue")
+                        .HasColumnType("text");
+
+                    b.Property<long>("UserId")
+                        .HasColumnType("bigint");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("UserId");
+
+                    b.ToTable("AspNetUserClaims", (string)null);
+                });
+
+            modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityUserLogin<long>", b =>
+                {
+                    b.Property<string>("LoginProvider")
+                        .HasColumnType("text");
+
+                    b.Property<string>("ProviderKey")
+                        .HasColumnType("text");
+
+                    b.Property<string>("ProviderDisplayName")
+                        .HasColumnType("text");
+
+                    b.Property<long>("UserId")
+                        .HasColumnType("bigint");
+
+                    b.HasKey("LoginProvider", "ProviderKey");
+
+                    b.HasIndex("UserId");
+
+                    b.ToTable("AspNetUserLogins", (string)null);
+                });
+
+            modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityUserRole<long>", b =>
+                {
+                    b.Property<long>("UserId")
+                        .HasColumnType("bigint");
+
+                    b.Property<long>("RoleId")
+                        .HasColumnType("bigint");
+
+                    b.HasKey("UserId", "RoleId");
+
+                    b.HasIndex("RoleId");
+
+                    b.ToTable("AspNetUserRoles", (string)null);
+                });
+
+            modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityUserToken<long>", b =>
+                {
+                    b.Property<long>("UserId")
+                        .HasColumnType("bigint");
+
+                    b.Property<string>("LoginProvider")
+                        .HasColumnType("text");
+
+                    b.Property<string>("Name")
+                        .HasColumnType("text");
+
+                    b.Property<string>("Value")
+                        .HasColumnType("text");
+
+                    b.HasKey("UserId", "LoginProvider", "Name");
+
+                    b.ToTable("AspNetUserTokens", (string)null);
                 });
 
             modelBuilder.Entity("LogoAppBackend.Entities.BodyPart", b =>
@@ -436,9 +595,16 @@ namespace LogoAppBackend.Migrations
                     b.HasDiscriminator().HasValue("SpeechSound");
                 });
 
-            modelBuilder.Entity("LogoAppBackend.Entities.Patient", b =>
+            modelBuilder.Entity("LogoAppBackend.Entities.Users.Admin", b =>
                 {
-                    b.HasBaseType("LogoAppBackend.Entities.User");
+                    b.HasBaseType("LogoAppBackend.Entities.Users.AppUser");
+
+                    b.HasDiscriminator().HasValue("Admin");
+                });
+
+            modelBuilder.Entity("LogoAppBackend.Entities.Users.Patient", b =>
+                {
+                    b.HasBaseType("LogoAppBackend.Entities.Users.AppUser");
 
                     b.Property<long?>("SpeechTherapistId")
                         .HasColumnType("bigint");
@@ -448,9 +614,9 @@ namespace LogoAppBackend.Migrations
                     b.HasDiscriminator().HasValue("Patient");
                 });
 
-            modelBuilder.Entity("LogoAppBackend.Entities.SpeechTherapist", b =>
+            modelBuilder.Entity("LogoAppBackend.Entities.Users.SpeechTherapist", b =>
                 {
-                    b.HasBaseType("LogoAppBackend.Entities.User");
+                    b.HasBaseType("LogoAppBackend.Entities.Users.AppUser");
 
                     b.Property<string>("Description")
                         .IsRequired()
@@ -461,10 +627,7 @@ namespace LogoAppBackend.Migrations
                         .IsRequired()
                         .HasColumnType("text[]");
 
-                    b.Property<long>("PatientId")
-                        .HasColumnType("bigint");
-
-                    b.ComplexProperty(typeof(Dictionary<string, object>), "Address", "LogoAppBackend.Entities.SpeechTherapist.Address#Address", b1 =>
+                    b.ComplexProperty(typeof(Dictionary<string, object>), "Address", "LogoAppBackend.Entities.Users.SpeechTherapist.Address#Address", b1 =>
                         {
                             b1.Property<string>("City")
                                 .IsRequired()
@@ -488,21 +651,6 @@ namespace LogoAppBackend.Migrations
                         });
 
                     b.HasDiscriminator().HasValue("SpeechTherapist");
-                });
-
-            modelBuilder.Entity("AdminUser", b =>
-                {
-                    b.HasOne("LogoAppBackend.Entities.Admin", null)
-                        .WithMany()
-                        .HasForeignKey("AdminsId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
-
-                    b.HasOne("LogoAppBackend.Entities.User", null)
-                        .WithMany()
-                        .HasForeignKey("UsersId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
                 });
 
             modelBuilder.Entity("DisorderTherapyPlan", b =>
@@ -535,28 +683,6 @@ namespace LogoAppBackend.Migrations
                         .IsRequired();
                 });
 
-            modelBuilder.Entity("LogoAppBackend.Entities.Credential", b =>
-                {
-                    b.HasOne("LogoAppBackend.Entities.SpeechTherapist", "SpeechTherapist")
-                        .WithMany("Credentials")
-                        .HasForeignKey("SpeechTherapistId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
-
-                    b.Navigation("SpeechTherapist");
-                });
-
-            modelBuilder.Entity("LogoAppBackend.Entities.Exercise", b =>
-                {
-                    b.HasOne("LogoAppBackend.Entities.Admin", "Admin")
-                        .WithMany("Exercises")
-                        .HasForeignKey("AdminId")
-                        .OnDelete(DeleteBehavior.SetNull)
-                        .IsRequired();
-
-                    b.Navigation("Admin");
-                });
-
             modelBuilder.Entity("LogoAppBackend.Entities.Issue", b =>
                 {
                     b.HasOne("LogoAppBackend.Entities.Session", "Session")
@@ -581,13 +707,13 @@ namespace LogoAppBackend.Migrations
 
             modelBuilder.Entity("LogoAppBackend.Entities.TherapyPlan", b =>
                 {
-                    b.HasOne("LogoAppBackend.Entities.SpeechTherapist", "Author")
+                    b.HasOne("LogoAppBackend.Entities.Users.SpeechTherapist", "Author")
                         .WithMany("AuthoredPlans")
                         .HasForeignKey("AuthorId")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
-                    b.HasOne("LogoAppBackend.Entities.Patient", "Patient")
+                    b.HasOne("LogoAppBackend.Entities.Users.Patient", "Patient")
                         .WithMany("TherapyPlans")
                         .HasForeignKey("PatientId")
                         .OnDelete(DeleteBehavior.Cascade)
@@ -617,9 +743,71 @@ namespace LogoAppBackend.Migrations
                     b.Navigation("TherapyPlan");
                 });
 
-            modelBuilder.Entity("LogoAppBackend.Entities.Patient", b =>
+            modelBuilder.Entity("LogoAppBackend.Entities.Users.Credential", b =>
                 {
-                    b.HasOne("LogoAppBackend.Entities.SpeechTherapist", "SpeechTherapist")
+                    b.HasOne("LogoAppBackend.Entities.Users.SpeechTherapist", "SpeechTherapist")
+                        .WithMany("Credentials")
+                        .HasForeignKey("SpeechTherapistId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("SpeechTherapist");
+                });
+
+            modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityRoleClaim<long>", b =>
+                {
+                    b.HasOne("Microsoft.AspNetCore.Identity.IdentityRole<long>", null)
+                        .WithMany()
+                        .HasForeignKey("RoleId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+                });
+
+            modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityUserClaim<long>", b =>
+                {
+                    b.HasOne("LogoAppBackend.Entities.Users.AppUser", null)
+                        .WithMany()
+                        .HasForeignKey("UserId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+                });
+
+            modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityUserLogin<long>", b =>
+                {
+                    b.HasOne("LogoAppBackend.Entities.Users.AppUser", null)
+                        .WithMany()
+                        .HasForeignKey("UserId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+                });
+
+            modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityUserRole<long>", b =>
+                {
+                    b.HasOne("Microsoft.AspNetCore.Identity.IdentityRole<long>", null)
+                        .WithMany()
+                        .HasForeignKey("RoleId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("LogoAppBackend.Entities.Users.AppUser", null)
+                        .WithMany()
+                        .HasForeignKey("UserId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+                });
+
+            modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityUserToken<long>", b =>
+                {
+                    b.HasOne("LogoAppBackend.Entities.Users.AppUser", null)
+                        .WithMany()
+                        .HasForeignKey("UserId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+                });
+
+            modelBuilder.Entity("LogoAppBackend.Entities.Users.Patient", b =>
+                {
+                    b.HasOne("LogoAppBackend.Entities.Users.SpeechTherapist", "SpeechTherapist")
                         .WithMany("Patients")
                         .HasForeignKey("SpeechTherapistId")
                         .OnDelete(DeleteBehavior.SetNull);
@@ -647,17 +835,12 @@ namespace LogoAppBackend.Migrations
                     b.Navigation("Sessions");
                 });
 
-            modelBuilder.Entity("LogoAppBackend.Entities.Admin", b =>
-                {
-                    b.Navigation("Exercises");
-                });
-
-            modelBuilder.Entity("LogoAppBackend.Entities.Patient", b =>
+            modelBuilder.Entity("LogoAppBackend.Entities.Users.Patient", b =>
                 {
                     b.Navigation("TherapyPlans");
                 });
 
-            modelBuilder.Entity("LogoAppBackend.Entities.SpeechTherapist", b =>
+            modelBuilder.Entity("LogoAppBackend.Entities.Users.SpeechTherapist", b =>
                 {
                     b.Navigation("AuthoredPlans");
 
