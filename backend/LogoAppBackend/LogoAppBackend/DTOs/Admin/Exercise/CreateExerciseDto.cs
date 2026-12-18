@@ -2,7 +2,7 @@ using System.ComponentModel.DataAnnotations;
 
 namespace LogoAppBackend.DTOs.Exercise;
 
-public class NewExerciseRequestDto {
+public class CreateExerciseDto {
 
     [Required(ErrorMessage = "Exercise title is required")]
     [MaxLength(100, ErrorMessage = "Exercise title max 100 characters")]

@@ -1,6 +1,6 @@
 namespace LogoAppBackend.DTOs.Exercise;
 
-public record ExerciseBaseInfoResponseDto(
+public record ReadExerciseDto(
     long Id,
     string Title,
     TimeSpan Duration

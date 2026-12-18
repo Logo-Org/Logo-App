@@ -1,3 +1,5 @@
+using LogoAppBackend.Entities.Users;
+
 namespace LogoAppBackend.Entities;
 
 public class TherapyPlan {

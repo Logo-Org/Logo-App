@@ -10,12 +10,12 @@ public class AdminPatientService : IAdminPatientService {
         throw new NotImplementedException();
     }
 
-    public Task<PagedResult<PatientBaseInfoResponseDto>>
-        GetPatients(PatientsBaseInfoQueryDto patientsBaseInfoQueryDto) {
+    public Task<PagedResult<ReadPatientDto>>
+        GetPatients(PatientQueryDto patientQueryDto) {
         throw new NotImplementedException();
     }
 
-    public Task<PatientExtendedInfoResponseDto> GetPatient(long patientId) {
+    public Task<ReadPatientDetailDto> GetPatient(long patientId) {
         throw new NotImplementedException();
     }
 

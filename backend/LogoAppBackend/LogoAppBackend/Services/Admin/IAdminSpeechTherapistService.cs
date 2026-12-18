@@ -1,3 +1,4 @@
+using LogoAppBackend.DTOs.Admin.SpeechTherapist;
 using LogoAppBackend.DTOs.Common;
 using LogoAppBackend.DTOs.SpeechTherapist;
 using LogoAppBackend.Enums;
@@ -10,10 +11,10 @@ public interface IAdminSpeechTherapistService {
     Task RejectSpeechTherapistCredential(long credentialId, string message);
     Task UpdateSpeechTherapistAccountStatus(long speechTherapistId, AccountStatus accountStatus);
 
-    Task<PagedResult<SpeechTherapistBaseInfoResponseDto>> GetSpeechTherapists(
-        SpeechTherapistsBaseInfoQueryDto speechTherapistsBaseInfoQueryDto
+    Task<PagedResult<ReadSpeechTherapistDto>> GetSpeechTherapists(
+        SpeechTherapistQueryDto speechTherapistQueryDto
     );
 
-    Task<SpeechTherapistExtendedInfoResponseDto> GetSpeechTherapist(long speechTherapistId);
+    Task<ReadSpeechTherapistDetailDto> GetSpeechTherapist(long speechTherapistId);
 
 }

@@ -16,7 +16,6 @@ public class TherapyTask {
     public required TherapyPlan TherapyPlan { get; set; }
     public long ExerciseId { get; set; }
     public required Exercise Exercise { get; set; }
-    public long SessionId { get; set; }
     public ICollection<Session> Sessions { get; set; } = [];
 
 }

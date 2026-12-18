@@ -1,9 +1,9 @@
 using LogoAppBackend.Data;
+using LogoAppBackend.Entities.Users;
 using LogoAppBackend.Services.Admin;
 
+using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
-using Microsoft.EntityFrameworkCore.Infrastructure;
-using Microsoft.EntityFrameworkCore.Migrations;
 
 WebApplicationBuilder builder = WebApplication.CreateBuilder(args);
 
@@ -15,13 +15,17 @@ builder.Services.AddScoped<IAdminPatientService, AdminPatientService>();
 builder.Services.AddScoped<IAdminSpeechTherapistService, AdminSpeechTherapistService>();
 builder.Services.AddScoped<IAdminExerciseService, AdminExerciseService>();
 builder.Services.AddScoped<IAdminTagService, AdminTagService>();
+builder.Services
+    .AddIdentityCore<AppUser>(options => options.User.RequireUniqueEmail = true)
+    .AddRoles<IdentityRole<long>>()
+    .AddEntityFrameworkStores<AppDbContext>();
 
 WebApplication app = builder.Build();
 
 if (app.Environment.IsDevelopment()) {
     using IServiceScope scope = app.Services.CreateScope();
     AppDbContext database = scope.ServiceProvider.GetRequiredService<AppDbContext>();
-    await database.GetService<IMigrator>().MigrateAsync("0");
+    await database.Database.ExecuteSqlRawAsync("DROP SCHEMA public CASCADE; CREATE SCHEMA public;");
     await database.Database.MigrateAsync();
     await new DemoDataSeeder(database).SeedAsync();
 

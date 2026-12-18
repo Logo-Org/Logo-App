@@ -1,6 +1,6 @@
-namespace LogoAppBackend.Entities;
+namespace LogoAppBackend.Entities.Users;
 
-public class Patient : User {
+public class Patient : AppUser {
 
     public long? SpeechTherapistId { get; set; }
     public SpeechTherapist? SpeechTherapist { get; set; }

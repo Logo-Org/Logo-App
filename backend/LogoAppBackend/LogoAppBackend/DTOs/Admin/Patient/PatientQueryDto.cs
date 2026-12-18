@@ -5,7 +5,7 @@ using LogoAppBackend.Enums;
 
 namespace LogoAppBackend.DTOs.Patient;
 
-public class PatientsBaseInfoQueryDto : PagedQuery {
+public class PatientQueryDto : PagedQuery {
 
     [EnumDataType(typeof(AccountStatus), ErrorMessage = "Invalid account status.")]
     public AccountStatus? AccountStatus { get; init; }

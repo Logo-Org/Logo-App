@@ -5,7 +5,7 @@ using LogoAppBackend.Enums;
 
 namespace LogoAppBackend.DTOs.SpeechTherapist;
 
-public class SpeechTherapistsBaseInfoQueryDto : PagedQuery {
+public class SpeechTherapistQueryDto : PagedQuery {
 
     [EnumDataType(typeof(AccountStatus), ErrorMessage = "Invalid account status")]
     public AccountStatus? AccountStatus { get; init; }

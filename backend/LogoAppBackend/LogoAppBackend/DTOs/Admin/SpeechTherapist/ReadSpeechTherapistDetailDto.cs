@@ -3,18 +3,18 @@ using LogoAppBackend.DTOs.SpeechTherapist.Credential;
 
 namespace LogoAppBackend.DTOs.SpeechTherapist;
 
-public record SpeechTherapistExtendedInfoResponseDto(
+public record ReadSpeechTherapistDetailDto(
     long Id,
     string FirstName,
     string? MiddleName,
     string LastName,
-    DateTime DateOfBirth,
+    DateOnly DateOfBirth,
     string Email,
-    string PhoneNumber,
+    string? PhoneNumber,
     string AccountStatus,
     DateTime JoinDate,
     string? Description,
     List<string> Links,
-    AddressResponseDto? Address,
-    List<CredentialResponseDto> Credentials
+    ReadAddressDto? Address,
+    List<ReadCredentialDto> Credentials
 );

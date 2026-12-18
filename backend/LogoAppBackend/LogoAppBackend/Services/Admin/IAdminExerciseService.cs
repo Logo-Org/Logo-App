@@ -5,9 +5,9 @@ namespace LogoAppBackend.Services.Admin;
 
 public interface IAdminExerciseService {
 
-    Task CreateExercise(NewExerciseRequestDto newExerciseRequestDto);
-    Task UpdateExercise(long exerciseId, ExerciseUpdateRequestDto exerciseUpdateRequestDto);
-    Task<PagedResult<ExerciseBaseInfoResponseDto>> GetExercises(ExercisesBaseInfoQueryDto exercisesBaseInfoQueryDto);
-    Task<ExerciseExtendedResponseDto> GetExercise(long exerciseId);
+    Task CreateExercise(CreateExerciseDto createExerciseDto);
+    Task UpdateExercise(long exerciseId, UpdateExerciseDto updateExerciseDto);
+    Task<PagedResult<ReadExerciseDto>> GetExercises(ExerciseQueryDto exerciseQueryDto);
+    Task<ReadExerciseDetailDto> GetExercise(long exerciseId);
 
 }

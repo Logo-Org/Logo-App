@@ -1,17 +1,18 @@
 using LogoAppBackend.Entities;
+using LogoAppBackend.Entities.Users;
 
+using Microsoft.AspNetCore.Identity;
+using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore;
 
 namespace LogoAppBackend.Data;
 
-public class AppDbContext : DbContext {
+public class AppDbContext : IdentityDbContext<AppUser, IdentityRole<long>, long> {
 
     protected AppDbContext() { }
 
     public AppDbContext(DbContextOptions options) : base(options) { }
 
-    public DbSet<Person> Person { get; set; }
-    public DbSet<User> User { get; set; }
     public DbSet<Admin> Admin { get; set; }
     public DbSet<SpeechTherapist> SpeechTherapist { get; set; }
     public DbSet<Patient> Patient { get; set; }
@@ -31,7 +32,33 @@ public class AppDbContext : DbContext {
     }
 
     protected override void OnModelCreating(ModelBuilder modelBuilder) {
+        base.OnModelCreating(modelBuilder);
+
         modelBuilder.ApplyConfigurationsFromAssembly(typeof(AppDbContext).Assembly);
+        
+        // The roles are defined here
+        modelBuilder
+            .Entity<IdentityRole<long>>()
+            .HasData(
+                new IdentityRole<long> {
+                    Id = Auth.Roles.AdminId,
+                    Name = Auth.Roles.Admin,
+                    NormalizedName = Auth.Roles.Admin.ToUpperInvariant(),
+                    ConcurrencyStamp = "79e316ca-47c8-411b-8412-13941473192b"
+                },
+                new IdentityRole<long> {
+                    Id = Auth.Roles.SpeechTherapistId,
+                    Name = Auth.Roles.SpeechTherapist,
+                    NormalizedName = Auth.Roles.SpeechTherapist.ToUpperInvariant(),
+                    ConcurrencyStamp = "03f593b9-9a3c-49cc-b79e-6e9869068e27"
+                },
+                new IdentityRole<long> {
+                    Id = Auth.Roles.PatientId,
+                    Name = Auth.Roles.Patient,
+                    NormalizedName = Auth.Roles.Patient.ToUpperInvariant(),
+                    ConcurrencyStamp = "c9bec694-4e31-4779-8c21-e2670ea86da4"
+                }
+            );
     }
 
 }

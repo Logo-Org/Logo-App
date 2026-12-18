@@ -1,4 +1,4 @@
-using LogoAppBackend.Entities;
+using LogoAppBackend.Entities.Users;
 
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;

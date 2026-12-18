@@ -1,6 +1,6 @@
-namespace LogoAppBackend.DTOs.SpeechTherapist;
+namespace LogoAppBackend.DTOs.Admin.SpeechTherapist;
 
-public record SpeechTherapistBaseInfoResponseDto(
+public record ReadSpeechTherapistDto(
     long Id,
     string FirstName,
     string LastName,

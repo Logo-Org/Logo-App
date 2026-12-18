@@ -1,11 +1,10 @@
 namespace LogoAppBackend.DTOs.Exercise;
 
-public record ExerciseExtendedResponseDto(
+public record ReadExerciseDetailDto(
     long Id,
     string Title,
     TimeSpan Duration,
     List<string> StepByStepInstruction,
     bool HasVideoInstruction,
-    List<ExerciseTagResponseDto> Tags,
-    long? AdminId
+    List<ReadExerciseTagDto> Tags
 );

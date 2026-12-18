@@ -13,11 +13,11 @@ public class AdminTagService : IAdminTagService {
         throw new NotImplementedException();
     }
 
-    public Task<PagedResult<TagResponseDto>> GetTags(TagQueryDto tagsQueryDto) {
+    public Task<PagedResult<ReadTagDto>> GetTags(TagQueryDto tagsQueryDto) {
         throw new NotImplementedException();
     }
 
-    public Task<TagResponseDto> GetTag(long tagId) {
+    public Task<ReadTagDto> GetTag(long tagId) {
         throw new NotImplementedException();
     }
 
