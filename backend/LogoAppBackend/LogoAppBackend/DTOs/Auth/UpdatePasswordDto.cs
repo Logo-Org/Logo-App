@@ -2,7 +2,7 @@ using System.ComponentModel.DataAnnotations;
 
 namespace LogoAppBackend.DTOs.Auth;
 
-public class UpdatePasswordRequestDto {
+public class UpdatePasswordDto {
 
     [Required(ErrorMessage = "Current password is required")]
     public string CurrentPassword { get; init; } = string.Empty;

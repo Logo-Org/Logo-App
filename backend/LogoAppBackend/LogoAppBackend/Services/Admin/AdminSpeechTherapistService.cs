@@ -19,12 +19,12 @@ public class AdminSpeechTherapistService : IAdminSpeechTherapistService {
         throw new NotImplementedException();
     }
 
-    public Task<PagedResult<SpeechTherapistBaseInfoResponseDto>> GetSpeechTherapists(
-        SpeechTherapistsBaseInfoQueryDto speechTherapistsBaseInfoQueryDto) {
+    public Task<PagedResult<ReadSpeechTherapistDto>> GetSpeechTherapists(
+        SpeechTherapistQueryDto speechTherapistQueryDto) {
         throw new NotImplementedException();
     }
 
-    public Task<SpeechTherapistExtendedInfoResponseDto> GetSpeechTherapist(long speechTherapistId) {
+    public Task<ReadSpeechTherapistDetailDto> GetSpeechTherapist(long speechTherapistId) {
         throw new NotImplementedException();
     }
 

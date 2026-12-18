@@ -2,7 +2,7 @@
 
 namespace LogoAppBackend.DTOs.SpeechTherapist;
 
-public class UpdateSpeechTherapistRequestDto : IValidatableObject {
+public class UpdateSpeechTherapistDto : IValidatableObject {
 
     private const int MaxAge = 120;
 

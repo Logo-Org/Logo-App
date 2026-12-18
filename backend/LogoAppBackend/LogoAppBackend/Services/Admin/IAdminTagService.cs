@@ -7,7 +7,7 @@ public interface IAdminTagService {
 
     Task CreateTag(TagRequestDto tagRequestDto);
     Task UpdateTag(long tagId, TagRequestDto tagRequestDto);
-    Task<PagedResult<TagResponseDto>> GetTags(TagQueryDto tagsQueryDto);
-    Task<TagResponseDto> GetTag(long tagId);
+    Task<PagedResult<ReadTagDto>> GetTags(TagQueryDto tagsQueryDto);
+    Task<ReadTagDto> GetTag(long tagId);
 
 }

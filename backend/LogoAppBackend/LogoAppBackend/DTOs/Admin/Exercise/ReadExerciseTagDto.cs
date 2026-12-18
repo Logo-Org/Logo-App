@@ -2,7 +2,7 @@ using LogoAppBackend.Enums;
 
 namespace LogoAppBackend.DTOs.Exercise;
 
-public record ExerciseTagResponseDto(
+public record ReadExerciseTagDto(
     long Id,
     string Name,
     TagCategory TagCategory

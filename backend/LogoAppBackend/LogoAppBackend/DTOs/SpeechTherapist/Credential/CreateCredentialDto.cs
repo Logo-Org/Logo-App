@@ -4,7 +4,7 @@ using LogoAppBackend.Enums;
 
 namespace LogoAppBackend.DTOs.SpeechTherapist.Credential;
 
-public class CreateCredentialRequestDto {
+public class CreateCredentialDto {
 
     [Required(ErrorMessage = "License number is required")]
     [MaxLength(100, ErrorMessage = "License number max 100 characters")]

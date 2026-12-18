@@ -1,6 +1,6 @@
 namespace LogoAppBackend.DTOs.SpeechTherapist.Credential;
 
-public record CredentialResponseDto(
+public record ReadCredentialDto(
     long Id,
     string DocumentType,
     string DocumentStatus,

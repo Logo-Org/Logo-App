@@ -9,14 +9,14 @@ namespace LogoAppBackend.Mapping;
 [Mapper(RequiredMappingStrategy = RequiredMappingStrategy.Target)]
 public partial class SpeechTherapistMapper {
 
-    public partial SpeechTherapistBaseInfoResponseDto ToBaseInfoDto(SpeechTherapist therapist);
+    public partial ReadSpeechTherapistDto ToReadDto(SpeechTherapist therapist);
     
-    public partial SpeechTherapistExtendedInfoResponseDto ToExtendedInfoResponseDto(SpeechTherapist therapist);
+    public partial ReadSpeechTherapistDetailDto ToReadDetailDto(SpeechTherapist therapist);
 
     [MapperRequiredMapping(RequiredMappingStrategy.Source)]
-    [MapperIgnoreSource(nameof(CreateSpeechTherapistRequestDto.Password))]
-    public partial SpeechTherapist ToEntity(CreateSpeechTherapistRequestDto source);
+    [MapperIgnoreSource(nameof(CreateSpeechTherapistDto.Password))]
+    public partial SpeechTherapist ToEntity(CreateSpeechTherapistDto source);
 
     [MapperRequiredMapping(RequiredMappingStrategy.Source)]
-    public partial void UpdateEntity(UpdateSpeechTherapistRequestDto source,  SpeechTherapist target);
+    public partial void UpdateEntity(UpdateSpeechTherapistDto source,  SpeechTherapist target);
 }

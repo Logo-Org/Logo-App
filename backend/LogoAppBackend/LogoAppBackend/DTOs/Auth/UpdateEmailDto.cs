@@ -2,7 +2,7 @@ using System.ComponentModel.DataAnnotations;
 
 namespace LogoAppBackend.DTOs.Auth;
 
-public class UpdateEmailRequestDto {
+public class UpdateEmailDto {
 
     [Required(ErrorMessage = "New email is required")]
     [EmailAddress(ErrorMessage = "Invalid email address")]

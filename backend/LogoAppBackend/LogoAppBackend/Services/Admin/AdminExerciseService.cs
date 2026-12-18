@@ -5,20 +5,20 @@ namespace LogoAppBackend.Services.Admin;
 
 public class AdminExerciseService : IAdminExerciseService {
 
-    public Task CreateExercise(CreateExerciseRequestDto createExerciseRequestDto) {
+    public Task CreateExercise(CreateExerciseDto createExerciseDto) {
         throw new NotImplementedException();
     }
 
-    public Task UpdateExercise(long exerciseId, UpdateExerciseRequestDto updateExerciseRequestDto) {
+    public Task UpdateExercise(long exerciseId, UpdateExerciseDto updateExerciseDto) {
         throw new NotImplementedException();
     }
 
-    public Task<PagedResult<ExerciseBaseInfoResponseDto>> GetExercises(
-        ExercisesBaseInfoQueryDto exercisesBaseInfoQueryDto) {
+    public Task<PagedResult<ReadExerciseDto>> GetExercises(
+        ExerciseQueryDto exerciseQueryDto) {
         throw new NotImplementedException();
     }
 
-    public Task<ExerciseExtendedResponseDto> GetExercise(long exerciseId) {
+    public Task<ReadExerciseDetailDto> GetExercise(long exerciseId) {
         throw new NotImplementedException();
     }
 
