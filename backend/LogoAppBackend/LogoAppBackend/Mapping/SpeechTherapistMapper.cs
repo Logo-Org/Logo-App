@@ -14,6 +14,7 @@ public partial class SpeechTherapistMapper {
 
     [MapperRequiredMapping(RequiredMappingStrategy.Source)]
     [MapperIgnoreSource(nameof(CreateSpeechTherapistDto.Password))]
+    [MapProperty(nameof(CreateSpeechTherapistDto.Email), nameof(SpeechTherapist.UserName))]
     public partial SpeechTherapist ToEntity(CreateSpeechTherapistDto source);
 
     [MapperRequiredMapping(RequiredMappingStrategy.Source)]

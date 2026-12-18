@@ -1,5 +1,7 @@
 using LogoAppBackend.Data;
 using LogoAppBackend.Entities.Users;
+using LogoAppBackend.Mapping;
+using LogoAppBackend.Services;
 using LogoAppBackend.Services.Admin;
 
 using Microsoft.AspNetCore.Identity;
@@ -15,6 +17,9 @@ builder.Services.AddScoped<IAdminPatientService, AdminPatientService>();
 builder.Services.AddScoped<IAdminSpeechTherapistService, AdminSpeechTherapistService>();
 builder.Services.AddScoped<IAdminExerciseService, AdminExerciseService>();
 builder.Services.AddScoped<IAdminTagService, AdminTagService>();
+builder.Services.AddScoped<ISpeechTherapistService, SpeechTherapistService>();
+builder.Services.AddSingleton<SpeechTherapistMapper>();
+builder.Services.AddSingleton(TimeProvider.System);
 builder.Services
     .AddIdentityCore<AppUser>(options => options.User.RequireUniqueEmail = true)
     .AddRoles<IdentityRole<long>>()
