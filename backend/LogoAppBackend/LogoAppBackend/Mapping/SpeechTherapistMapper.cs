@@ -1,5 +1,4 @@
-﻿using LogoAppBackend.DTOs.Admin.SpeechTherapist;
-using LogoAppBackend.DTOs.SpeechTherapist;
+﻿using LogoAppBackend.DTOs.SpeechTherapist;
 using LogoAppBackend.Entities.Users;
 
 using Riok.Mapperly.Abstractions;
